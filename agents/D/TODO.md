@@ -1,7 +1,7 @@
 # TODO — 에이전트 D (위에서부터 하나씩)
 
 - [x] `eval/catalog-lint.ts`: `data/catalog.json`을 `CatalogSchema`로 검사 + `resource_id` 중복, URL이 `https://`로 시작, `checked_at`이 미래 날짜가 아닌지, 태그별 자료 수 집계. 결과를 표로 출력, 문제 있으면 종료 코드 1. 픽스처로 테스트
-- [ ] `eval/metrics.ts`: 지표 계산 순수 함수 4개(누락 탐지율, 근거 없는 항목 수, 실재하지 않는 자료 수, 함정 적발률). 픽스처로 단위 테스트
+- [x] `eval/metrics.ts`: 지표 계산 순수 함수 4개(누락 탐지율, 근거 없는 항목 수, 실재하지 않는 자료 수, 함정 적발률). 픽스처로 단위 테스트
 - [ ] `eval/README.md`: ChatGPT 결과를 사람이 정리하는 JSON 형식과 작성 예시, 측정 절차(같은 입력, 같은 날, 결과 원문 보관)
 - [ ] `eval/chatgpt-prompt.md`: 공정한 비교용 프롬프트. "지어내지 말고 JD 근거로 커리큘럼을 만들어 달라, 각 항목에 근거 JD 문장과 자료 링크를 달아 달라"를 포함하고, 골든 `input.json`을 붙여 넣는 자리 표시
 - [ ] `eval/collect.ts`: 실행 중인 서버(`http://localhost:3001`)에 골든 세트마다 analyze → 누락·부분충족 요건 전부 plan을 호출해 `eval/outputs/pathguard/<세트>.json` 저장. 서버가 없으면 안내 후 종료 코드 0
