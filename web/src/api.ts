@@ -7,7 +7,21 @@ import type {
   RoadmapResponse,
   ApiError,
 } from "../../schema/api";
-import { mockAnalyze, mockPlans, mockRoadmap } from "./mocks/mockData";
+import sampleAnalysis from "../../data/sample/analyze.json";
+import samplePlans from "../../data/sample/plan.json";
+import sampleRoadmap from "../../data/sample/roadmap.json";
+
+const cachedAnalysis = sampleAnalysis as AnalyzeResponse;
+const cachedPlans = new Map(Object.entries(samplePlans as Record<string, PlanResponse>));
+const cachedRoadmap = sampleRoadmap as RoadmapResponse;
+
+function cachedPlan(requirementId: string): PlanResponse {
+  return cachedPlans.get(requirementId) ?? {
+    source: "cache",
+    removed: { untraceable: 0, unknown_resource: 0 },
+    plan_items: [],
+  };
+}
 
 export class ApiClientError extends Error {
   code: ApiError["error"]["code"];
@@ -93,54 +107,38 @@ async function requestWithTimeout<T>(
 
 export async function analyze(req: AnalyzeRequest): Promise<AnalyzeResponse> {
   if (getApiMode() === "mock") {
-    return Promise.resolve(mockAnalyze);
+    return cachedAnalysis;
   }
 
   try {
     return await requestWithTimeout<AnalyzeResponse>("/api/analyze", req);
   } catch (error) {
     if (req.sample) {
-      return mockAnalyze;
+      return cachedAnalysis;
     }
     throw error;
   }
 }
 
 export async function plan(req: PlanRequest): Promise<PlanResponse> {
-  if (getApiMode() === "mock") {
-    const found = mockPlans[req.requirement_id];
-    if (found) return Promise.resolve(found);
-    return Promise.resolve({
-      source: "cache",
-      removed: { untraceable: 0, unknown_resource: 0 },
-      plan_items: [],
-    });
-  }
+  if (getApiMode() === "mock") return cachedPlan(req.requirement_id);
 
   try {
     return await requestWithTimeout<PlanResponse>("/api/plan", req);
   } catch (error) {
-    if (req.sample) {
-      return (
-        mockPlans[req.requirement_id] ?? {
-          source: "cache",
-          removed: { untraceable: 0, unknown_resource: 0 },
-          plan_items: [],
-        }
-      );
-    }
+    if (req.sample) return cachedPlan(req.requirement_id);
     throw error;
   }
 }
 
 export async function roadmap(req: RoadmapRequest): Promise<RoadmapResponse> {
   if (getApiMode() === "mock") {
-    return Promise.resolve(mockRoadmap);
+    return cachedRoadmap;
   }
 
   try {
     return await requestWithTimeout<RoadmapResponse>("/api/roadmap", req);
   } catch (error) {
-    return mockRoadmap;
+    return cachedRoadmap;
   }
 }

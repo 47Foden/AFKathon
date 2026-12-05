@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 
+import { InputForm } from "./InputForm";
+
 export type AppStage = "input" | "analysis" | "roadmap";
 
 export function App() {
@@ -16,13 +18,7 @@ export function App() {
         {stage === "input" && (
           <section data-testid="stage-input">
             <h2>1단계: 공고 및 이력 입력</h2>
-            <p>입력한 이력은 서버에 저장되지 않습니다</p>
-            <div>
-              <button data-testid="btn-load-sample">예시 공고·이력으로 체험하기</button>
-              <button data-testid="btn-analyze" onClick={() => setStage("analysis")}>
-                갭 분석 시작
-              </button>
-            </div>
+            <InputForm onAnalyze={() => setStage("analysis")} />
           </section>
         )}
 
