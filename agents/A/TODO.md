@@ -9,6 +9,6 @@
 - [x] `POST /api/plan`: `sample`이면 `data/sample/plan.json[requirement_id]` → 아니면 LLM → `PlanOutputSchema` → `item_id`를 `{requirement_id}-{n}`으로 다시 매김 → `validatePlan(items, requirementIds, catalog)` → `PlanResponse`. 대상 요건이 `충족`이면 `BAD_REQUEST`
 - [x] `POST /api/roadmap`: `buildRoadmap(input)` 결과 반환 (LLM 없음). 입력 검증(주·시간이 양수)
 - [x] 오류 응답 통일: 모든 오류는 `ApiError` 형식 + 한국어 메시지. `sample` 요청 중 예외가 나면 캐시로 대체
-- [ ] 이력 비저장 점검: 로그에 요청 바디·이력 원문을 출력하지 않는지 테스트로 확인
+- [x] 이력 비저장 점검: 로그에 요청 바디·이력 원문을 출력하지 않는지 테스트로 확인
 - [ ] `server/smoke.ts`: `LLM_API_KEY`가 있으면 `data/sample/input.json`으로 analyze → 첫 누락 요건 plan → roadmap을 실제 호출해 결과 요약 출력, 없으면 "키 없음, 건너뜀" 출력 후 종료 코드 0
 - [ ] 정리: 테스트 보강(경계값, 잘못된 JSON 바디), `server/README.md`에 실행 방법과 환경변수 정리
