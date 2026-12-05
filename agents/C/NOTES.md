@@ -14,3 +14,5 @@ DONE
 - `validators/golden.test.ts`: `data/golden/` 디렉터리에 아직 골든 세트가 없어(`.gitkeep`만 존재) 실제 세트 검증은 건너뛰고(skip 대신 빈 배열 확인 + 인라인 골든 스키마 검증), 세트 추가 시 자동 실행되도록 연결.
 - `roadmap/index.ts` (`assertValidRoadmapInput`): `weeks <= 0`, `hours_per_week <= 0`, `est_hours < 0`, `removed_total < 0`, 비유한 숫자(`NaN`/`Infinity`) 입력 시 명시적 `Error` 발생.
 - `validators/README.md`, `roadmap/README.md`: V1~V3 검증 규칙, 정규화, 강등 매트릭스, 점수표, 정렬 및 연속 시간축 배치 규칙을 발표용 표로 정리 완료.
+- `validators/sample-data.test.ts` (2026-12-05): 실제 `data/catalog.json`(30개)·`data/sample/`로 V1~V3 재실행 — `analyze.json`의 판정·배지·강등 기록과 전부 일치해 검증기 수정 없음(R7만 강등). `analyze.json`은 검증 후 결과라 `original_verdict`를 입력 판정으로 사용.
+- 한계(버그 아님, `data/` 미수정): V1은 인용이 이력에 있는지만 본다. R1 "서버 개발 역량"이 콘솔 프로그램 인용으로 `충족`인데, SPEC 4의 "직접 보여주는 문장" 기준으로는 `부분충족`에 가까워 사람 검토 권장.
