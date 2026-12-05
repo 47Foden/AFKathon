@@ -4,3 +4,4 @@
 - `validators/normalize.ts`: NFKC + `[\s\p{P}`]` 제거 + 소문자화로 전각/반각·공백·따옴표·괄호·대소문자 통일(`+` 등 수학 기호는 `C++` 오탐 방지를 위해 유지).
 - `validators/index.ts` (`validateAnalysis`): 정규화 후 빈 문자열이거나 부분 문자열 불일치 시 1단계 강등하고 `original_verdict`·`downgraded` 기록, 원래 `누락`은 강등 없이 `보완 필요` 부여.
 - `validators/__fixtures__/v1-traps.ts`, `validators/v1.test.ts`: 지어낸 인용, 변형 인용, 이어붙인 인용, `null`/빈 인용 강등 및 공백·문장부호 차이 통과 검증 완료.
+- `validators/index.ts` (`validatePlan`): V2(`requirementIds`) 우선 검사 후 V3(`catalog`) 검사, 동시 위반 시 `untraceable`로만 집계, 허용 필드만 복사해 입력 순서대로 `resource` 부착.
