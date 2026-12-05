@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 
-import type { AnalyzeRequest } from "../../schema/api";
+import type { AnalyzeRequest, PlanResponse } from "../../schema/api";
 import type { ValidatedRequirement } from "../../schema/types";
-import { analyze } from "./api";
-import { RequirementCard } from "./AnalysisView";
+import { analyze, plan } from "./api";
+import { PlanSuggestions, RequirementCard } from "./AnalysisView";
 import { InputForm } from "./InputForm";
 
 export type AppStage = "input" | "analysis" | "roadmap";
@@ -13,6 +13,7 @@ export function App() {
 
   const [request, setRequest] = useState<AnalyzeRequest | null>(null);
   const [requirements, setRequirements] = useState<ValidatedRequirement[]>([]);
+  const [plans, setPlans] = useState<Record<string, PlanResponse>>({});
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
 
@@ -22,10 +23,30 @@ export function App() {
     try {
       const result = await analyze(input);
       setRequest(input);
+      setPlans({});
       setRequirements(result.requirements);
       setStage("analysis");
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : "갭 분석에 실패했습니다.");
+    } finally {
+      setPending(false);
+    }
+  }
+
+  async function loadPlan(requirementId: string) {
+    if (!request) return;
+    setPending(true);
+    setError("");
+    try {
+      const result = await plan({
+        requirement_id: requirementId,
+        requirements,
+        resume: request.resume,
+        sample: request.sample,
+      });
+      setPlans((previous) => ({ ...previous, [requirementId]: result }));
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : "학습 계획을 불러오지 못했습니다.");
     } finally {
       setPending(false);
     }
@@ -50,9 +71,21 @@ export function App() {
         {stage === "analysis" && (
           <section data-testid="stage-analysis">
             <h2>2단계: 갭 분석 및 보완 계획</h2>
-            {request && requirements.map((requirement) => (
-              <RequirementCard key={requirement.requirement_id} requirement={requirement} />
-            ))}
+            {requirements.map((requirement) => {
+              const id = requirement.requirement_id;
+              const suggestion = plans[id];
+              return (
+                <RequirementCard key={id} requirement={requirement}>
+                  {requirement.verdict !== "충족" && (
+                    <button type="button" data-testid={`btn-plan-${id}`} disabled={pending || !!suggestion}
+                      onClick={() => void loadPlan(id)}>
+                      학습 계획 받기
+                    </button>
+                  )}
+                  {suggestion && <PlanSuggestions plan={suggestion} requirementText={requirement.text} />}
+                </RequirementCard>
+              );
+            })}
             <div>
               <button data-testid="btn-roadmap" onClick={() => setStage("roadmap")}>
                 최종 로드맵 확인

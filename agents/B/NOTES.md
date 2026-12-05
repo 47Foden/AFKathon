@@ -6,3 +6,4 @@
 - web/src/api.ts에 analyze, plan, roadmap 함수, 15초 타임아웃, ApiError 처리 및 mock/real 모드 단위 테스트 구현 완료.
 - 입력 검증과 예시 요청 플래그 확인
 - 갭 분석 요건과 이력 근거 표시
+- 보완 대상별 검증된 학습 자료 표시
