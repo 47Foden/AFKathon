@@ -1,53 +1,26 @@
 import express, { type Express } from "express";
-import type {
-  AnalyzeResponse,
-  PlanResponse,
-  RoadmapResponse,
-  SampleInput,
-} from "../schema/api";
-import type {
-  AnalysisOutput,
-  CatalogItem,
-  PlanItem,
-  Roadmap,
-  RoadmapInput,
-  ValidatedAnalysis,
-  ValidatedPlan,
-} from "../schema/types";
-import type { LlmClient } from "./llm";
+import type { AppDeps } from "./deps";
+import { errorHandler, notFoundHandler } from "./errors";
+import { createAnalyzeHandler } from "./routes/analyze";
 
-export interface SampleData {
-  input?: SampleInput;
-  analyze?: AnalyzeResponse;
-  plan?: Record<string, PlanResponse>;
-  roadmap?: RoadmapResponse;
-}
+export type { AppDeps, AppValidators, BuildRoadmapFn, RoadmapDep, SampleData } from "./deps";
 
-export interface AppValidators {
-  validateAnalysis: (output: AnalysisOutput, resumeText: string) => ValidatedAnalysis;
-  validatePlan: (
-    items: PlanItem[],
-    requirementIds: string[],
-    catalog: CatalogItem[],
-  ) => ValidatedPlan;
-}
+/** JD 3개 + 이력 + 분석 결과를 넉넉히 담을 수 있는 크기 */
+const JSON_BODY_LIMIT = "1mb";
 
-export interface AppDeps {
-  llm?: LlmClient;
-  catalog?: CatalogItem[];
-  validators?: AppValidators;
-  roadmap?: ((input: RoadmapInput) => Roadmap) | { buildRoadmap: (input: RoadmapInput) => Roadmap };
-  sample?: SampleData;
-}
-
-export function createApp(_deps: AppDeps = {}): Express {
+export function createApp(deps: AppDeps = {}): Express {
   const app = express();
 
-  app.use(express.json());
+  app.use(express.json({ limit: JSON_BODY_LIMIT }));
 
   app.get("/api/health", (_req, res) => {
     res.json({ ok: true });
   });
+
+  app.post("/api/analyze", createAnalyzeHandler(deps));
+
+  app.use("/api", notFoundHandler);
+  app.use(errorHandler);
 
   return app;
 }

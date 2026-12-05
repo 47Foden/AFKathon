@@ -5,3 +5,5 @@
 - [2] 현재 `data/catalog.json`과 `data/sample/*`가 아직 빈 상태이므로 파일이 없을 때도 서버가 기동되도록 `loadCatalog`/`loadSampleData`에 fallback을 두었다. 실제 LLM 연결은 다음 항목(`server/llm.ts`) 구현 후 `loadRealDeps`에 붙인다.
 - [3] `server/llm.ts`에서 `GoogleGenAI` 인스턴스를 첫 호출 시 지연 생성하여 `LLM_API_KEY` 없이도 서버 기동 및 `sample: true` 테스트가 가능하게 했고, `Promise.race` + `AbortController`로 15초 타임아웃과 1회 재시도를 구현했다.
 - [4] `buildAnalyzePrompt`에 원문 인용 그대로 복사, `누락` 시 `null`, JD 밖 회사 정보 금지, JSON 스키마 예시를 명시해 V1 검증과 Zod 파싱 실패율을 낮췄다.
+- [5] main을 병합해 실제 `data/sample/`·`data/catalog.json`이 생겼다. `sample: true`는 요청 바디 검증보다 먼저 처리해 바디가 불완전해도 캐시로 응답한다(SPEC 7 "예시 플로우는 오류가 나도 캐시로 대체"). 캐시 파일이 없을 때만 `INTERNAL`.
+- [5] LLM이 `requirement_id`를 중복·누락해도 V2와 정렬이 ID에 기대므로 서버가 등장 순서대로 `R1..Rn`을 다시 매긴다. 검증기가 없으면 V1을 건너뛰지 않고 `INTERNAL`을 돌려준다. 오류 응답의 메시지에는 입력값·예외 원문을 넣지 않는다.
