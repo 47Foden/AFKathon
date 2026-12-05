@@ -8,3 +8,4 @@
 - `validators/v2v3.test.ts`: V2·V3 단독/동시 위반, LLM 주입 `title`/`url` 필드 제거, 입력 순서 유지 테스트 완료.
 - `roadmap/score.ts`: `localeCompare` 대신 로캘 독립적 코드포인트 비교 + 숫자 토큰 분리 비교를 사용해 `R2 < R10` 정렬의 결정론성 보장.
 - `roadmap/index.ts` (`buildRoadmap`): 요건 미매칭 항목은 버리지 않고 `requirement_text: ""`, `requirement_type: "우대"`, `score: 0`으로 후순위 배치. `est_hours === 0`일 때 `end_week = start_week` 보정.
+- `roadmap/index.test.ts`: 다주 걸침, 주당 시간 경계, 기간 초과 후 시간축 연속성, 0개 항목, 동점 정렬, 요건 미매칭 보존 테스트 완료.
