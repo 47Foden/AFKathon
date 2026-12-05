@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import request from "supertest";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { createApp } from "./app";
 import { loadRealDeps } from "./index";
 
@@ -72,5 +72,42 @@ describe("loadRealDeps", () => {
     expect(deps.catalog).toHaveLength(1);
     expect(deps.catalog?.[0].resource_id).toBe("C01");
     expect(deps.sample?.input?.weeks).toBe(4);
+  });
+
+  it("does not crash on malformed files: broken JSON or wrong shape is treated as missing", () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pathguard-data-"));
+    tempDirs.push(tmp);
+    fs.mkdirSync(path.join(tmp, "sample"), { recursive: true });
+    fs.writeFileSync(path.join(tmp, "catalog.json"), JSON.stringify([{ resource_id: "C01" }]));
+    fs.writeFileSync(path.join(tmp, "sample", "analyze.json"), "{ not json");
+    fs.writeFileSync(path.join(tmp, "sample", "plan.json"), JSON.stringify({ R2: { plan_items: "x" } }));
+    fs.writeFileSync(path.join(tmp, "sample", "roadmap.json"), JSON.stringify([]));
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const deps = loadRealDeps(tmp);
+
+    expect(deps.catalog).toEqual([]);
+    expect(deps.sample?.analyze).toBeUndefined();
+    expect(deps.sample?.plan).toBeUndefined();
+    expect(deps.sample?.roadmap).toBeUndefined();
+    const logged = errorSpy.mock.calls.flat().join("\n");
+    expect(logged).toContain("catalog.json");
+    expect(logged).toContain("analyze.json");
+    errorSpy.mockRestore();
+  });
+
+  it("sample requests return INTERNAL ApiError when the cache file is broken", async () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pathguard-data-"));
+    tempDirs.push(tmp);
+    fs.mkdirSync(path.join(tmp, "sample"), { recursive: true });
+    fs.writeFileSync(path.join(tmp, "sample", "analyze.json"), "{ not json");
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const app = createApp(loadRealDeps(tmp));
+    const res = await request(app).post("/api/analyze").send({ sample: true });
+
+    expect(res.status).toBe(500);
+    expect(res.body.error.code).toBe("INTERNAL");
+    errorSpy.mockRestore();
   });
 });

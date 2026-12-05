@@ -11,3 +11,5 @@
 - [7] `item_id`는 대상 요건 기준 `{target}-{n}`으로 매기되 항목의 `requirement_id`는 LLM 값 그대로 둔다(예시 데이터의 R8-2 → R12처럼 V2가 잡아야 하므로). `validatePlan`에는 요청에 실린 전체 요건 ID를 넘긴다(SPEC V2 "추출된 요건 목록"). sample 요청은 `requirement_id`만 있으면 되고, 캐시에 없는 요건(충족 요건 포함, `__proto__` 등)은 `BAD_REQUEST`.
 - [8] 로드맵은 LLM이 없으니 `sample: true`라도 입력이 온전하면 규칙 엔진으로 계산하고(사용자가 고른 항목 반영), 입력이 없거나 계산이 실패하면 `roadmap.json`으로 대체한다. 모든 예시 항목을 넣으면 실제 엔진 결과가 `roadmap.json`과 같음을 통합 테스트로 확인했다.
 - [8] 클라이언트가 보낸 `resource`는 믿지 않고 카탈로그에서 다시 붙인다(규칙 9). 카탈로그에 없는 자료·분석 결과에 없는 요건을 가리키는 항목은 `BAD_REQUEST`, 같은 `item_id` 중복은 첫 항목만 쓴다. `weeks`는 양의 정수, `hours_per_week`는 0 초과 168 이하.
+- [9] 오류는 `errors.ts` 한 곳에서 `ApiError`로 바꾼다: `HttpError`→그대로, `LlmError`→504/502, 프레임워크 4xx(JSON 파싱·본문 초과·잘못된 URL)→`BAD_REQUEST`, 그 밖→500 `INTERNAL`(예외 메시지는 숨김). 404도 전역에서 `ApiError`로 응답한다.
+- [9] 캐시·카탈로그 파일이 깨져도 서버가 죽지 않게 했다. 깨진 파일은 없는 것으로 보고 로그에 파일 이름만 남긴다. 카탈로그가 깨지면 빈 카탈로그 → 계획 요청은 `INTERNAL`(자료를 지어내지 않음).

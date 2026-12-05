@@ -44,18 +44,26 @@ export function apiErrorBody(code: ApiErrorCode, message?: string): ApiError {
   return { error: { code, message: message ?? DEFAULT_ERROR_MESSAGES[code] } };
 }
 
-interface BodyParserError {
-  type: string;
-  status: number;
+/** body-parser·라우터가 붙이는 4xx 상태 코드를 꺼낸다 (`status` 또는 `statusCode`) */
+function clientErrorStatus(err: unknown): number | undefined {
+  if (typeof err !== "object" || err === null) return undefined;
+  const { status, statusCode } = err as { status?: unknown; statusCode?: unknown };
+  const value = typeof status === "number" ? status : statusCode;
+  return typeof value === "number" && value >= 400 && value < 500 ? value : undefined;
 }
 
-function isBodyParserError(err: unknown): err is BodyParserError {
-  return (
-    typeof err === "object" &&
-    err !== null &&
-    typeof (err as { type?: unknown }).type === "string" &&
-    typeof (err as { status?: unknown }).status === "number"
-  );
+function clientErrorMessage(err: unknown): string {
+  const type = (err as { type?: unknown }).type;
+  if (type === "entity.parse.failed") {
+    return "요청 본문이 올바른 JSON 형식이 아닙니다.";
+  }
+  if (type === "entity.too.large") {
+    return "요청 본문이 너무 큽니다. 입력 내용을 줄여 주세요.";
+  }
+  if (type === "encoding.unsupported" || type === "charset.unsupported") {
+    return "지원하지 않는 요청 인코딩입니다. UTF-8 JSON으로 보내 주세요.";
+  }
+  return DEFAULT_ERROR_MESSAGES.BAD_REQUEST;
 }
 
 /**
@@ -69,14 +77,9 @@ export function toApiError(err: unknown): { status: number; body: ApiError } {
   if (err instanceof LlmError) {
     return { status: DEFAULT_STATUS[err.code], body: apiErrorBody(err.code) };
   }
-  if (isBodyParserError(err) && err.status >= 400 && err.status < 500) {
-    let message = DEFAULT_ERROR_MESSAGES.BAD_REQUEST;
-    if (err.type === "entity.parse.failed") {
-      message = "요청 본문이 올바른 JSON 형식이 아닙니다.";
-    } else if (err.type === "entity.too.large") {
-      message = "요청 본문이 너무 큽니다. 입력 내용을 줄여 주세요.";
-    }
-    return { status: err.status, body: apiErrorBody("BAD_REQUEST", message) };
+  const status = clientErrorStatus(err);
+  if (status !== undefined) {
+    return { status, body: apiErrorBody("BAD_REQUEST", clientErrorMessage(err)) };
   }
   return { status: 500, body: apiErrorBody("INTERNAL") };
 }
@@ -97,7 +100,7 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, next) => {
   res.status(status).json(body);
 };
 
-/** 정의되지 않은 /api 경로 */
+/** 정의되지 않은 경로·메서드 */
 export const notFoundHandler: RequestHandler = (_req, res) => {
   res.status(404).json(apiErrorBody("BAD_REQUEST", "존재하지 않는 API 경로입니다."));
 };

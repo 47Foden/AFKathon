@@ -23,7 +23,8 @@ export function createApp(deps: AppDeps = {}): Express {
   app.post("/api/plan", createPlanHandler(deps));
   app.post("/api/roadmap", createRoadmapHandler(deps));
 
-  app.use("/api", notFoundHandler);
+  // 모든 오류는 ApiError 형식 + 한국어 메시지로 끝난다.
+  app.use(notFoundHandler);
   app.use(errorHandler);
 
   return app;
