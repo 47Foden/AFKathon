@@ -1,7 +1,7 @@
 # TODO — 에이전트 B (위에서부터 하나씩)
 
-- [ ] `web/index.html`, `web/src/main.tsx`, `web/src/App.tsx`: 3단계 상태(`input` → `analysis` → `roadmap`)를 가진 앱 뼈대. 렌더 스모크 테스트
-- [ ] `web/src/api.ts`: `analyze`, `plan`, `roadmap` 세 함수. `mock` 모드는 `data/sample/analyze.json`, `plan.json`, `roadmap.json` 사용, `real` 모드는 fetch. 15초 타임아웃과 `ApiError` 처리. 두 모드 단위 테스트(`fetch`는 가짜로)
+- [x] `web/index.html`, `web/src/main.tsx`, `web/src/App.tsx`: 3단계 상태(`input` → `analysis` → `roadmap`)를 가진 앱 뼈대. 렌더 스모크 테스트
+- [x] `web/src/api.ts`: `analyze`, `plan`, `roadmap` 세 함수. `mock` 모드는 `data/sample/analyze.json`, `plan.json`, `roadmap.json` 사용, `real` 모드는 fetch. 15초 타임아웃과 `ApiError` 처리. 두 모드 단위 테스트(`fetch`는 가짜로)
 - [ ] 입력 화면: JD 입력란 1~3개(추가·삭제), 이력, 남은 기간(주), 주당 학습 시간. [예시 공고·이력으로 체험하기](`btn-load-sample`)는 `data/sample/input.json`으로 채우고 sample 플래그 설정. [갭 분석 시작](`btn-analyze`)은 빈 입력이면 비활성. 이력 비저장 고지 문구
 - [ ] 분석 화면: 요건마다 카드. 왼쪽에 JD 요건 문장과 `필수`/`우대`, 오른쪽에 `evidence_quote`. 신호등(충족·부분충족·누락)과 배지 2종. `downgraded`면 "원래 판정: X → 강등" 표시
 - [ ] 누락·부분충족 카드에만 [학습 계획 받기](`btn-plan-{requirement_id}`). 누르면 제안 목록 표시: 근거 요건, 자료 제목·유형·링크(`resource`에서), 완료 증빙, 예상 시간, `why`, 검증기가 제거한 건수(`removed`)
