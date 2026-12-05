@@ -109,3 +109,28 @@ describe("PathGuard example flow", () => {
     expect(fetchStub).toHaveBeenCalledTimes(2);
   });
 });
+
+it("renders the fixed button labels, verdicts and badges verbatim", async () => {
+  setApiModeForTest("mock");
+  const user = userEvent.setup();
+  render(<App />);
+  expect(screen.getByTestId("btn-load-sample").textContent?.trim()).toBe("예시 공고·이력으로 체험하기");
+  expect(screen.getByTestId("btn-analyze").textContent?.trim()).toBe("갭 분석 시작");
+  await user.click(screen.getByTestId("btn-load-sample"));
+  await user.click(screen.getByTestId("btn-analyze"));
+  await screen.findByTestId("stage-analysis");
+
+  expect(screen.queryByTestId("btn-plan-R1")).not.toBeInTheDocument();
+  expect(screen.getByTestId("btn-plan-R2").textContent?.trim()).toBe("학습 계획 받기");
+  expect(screen.getByTestId("btn-roadmap").textContent?.trim()).toBe("최종 로드맵 확인");
+  for (const verdict of ["충족", "부분충족", "누락"]) {
+    expect(screen.getAllByText(verdict, { exact: true }).length).toBeGreaterThan(0);
+  }
+  for (const badge of ["원문 근거 일치", "보완 필요"]) {
+    expect(screen.getAllByText(badge, { exact: true }).length).toBeGreaterThan(0);
+  }
+  expect(screen.getByText("원래 판정: 충족 → 강등")).toBeInTheDocument();
+  await user.click(screen.getByTestId("btn-plan-R2"));
+  const addButton = await screen.findByTestId(`btn-add-${samplePlans.R2.plan_items[0].item_id}`);
+  expect(addButton.textContent?.trim()).toBe("이 항목 로드맵에 추가");
+});
