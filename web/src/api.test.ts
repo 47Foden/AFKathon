@@ -6,7 +6,11 @@ import {
   setApiModeForTest,
   ApiClientError,
 } from "./api";
-import { mockAnalyze, mockPlans, mockRoadmap } from "./mocks/mockData";
+import sampleInput from "../../data/sample/input.json";
+import sampleAnalysis from "../../data/sample/analyze.json";
+import samplePlans from "../../data/sample/plan.json";
+import sampleRoadmap from "../../data/sample/roadmap.json";
+import type { AnalyzeResponse, PlanResponse } from "../../schema/api";
 import type { AnalyzeRequest, PlanRequest, RoadmapRequest } from "../../schema/api";
 
 describe("api client", () => {
@@ -23,38 +27,46 @@ describe("api client", () => {
       setApiModeForTest("mock");
     });
 
-    it("analyze returns mockAnalyze", async () => {
-      const req: AnalyzeRequest = {
-        jds: ["test"],
-        resume: "test",
-        weeks: 10,
-        hours_per_week: 5,
-      };
+    it("analyze returns sampleAnalysis", async () => {
+      const req: AnalyzeRequest = sampleInput;
       const res = await analyze(req);
-      expect(res).toEqual(mockAnalyze);
+      expect(res).toEqual(sampleAnalysis);
       expect(res.source).toBe("cache");
     });
 
-    it("plan returns mockPlans for requirement", async () => {
+    it("plan returns samplePlans for requirement", async () => {
       const req: PlanRequest = {
-        requirement_id: "R1",
-        requirements: mockAnalyze.requirements,
+        requirement_id: "R2",
+        requirements: (sampleAnalysis as AnalyzeResponse).requirements,
         resume: "test",
       };
       const res = await plan(req);
-      expect(res).toEqual(mockPlans["R1"]);
+      expect(res).toEqual(samplePlans.R2);
     });
 
-    it("roadmap returns mockRoadmap", async () => {
-      const req: RoadmapRequest = {
-        requirements: mockAnalyze.requirements,
-        items: [],
-        weeks: 10,
-        hours_per_week: 5,
-        removed_total: 0,
-      };
-      const res = await roadmap(req);
-      expect(res).toEqual(mockRoadmap);
+    it("uses the sample roadmap for the complete sample selection", async () => {
+      const { requirements } = await analyze(sampleInput);
+      const plans = await Promise.all(Object.keys(samplePlans).map((requirement_id) =>
+        plan({ requirement_id, requirements, resume: sampleInput.resume }),
+      ));
+      expect(await roadmap({
+        requirements,
+        items: plans.flatMap((result) => result.plan_items),
+        weeks: sampleInput.weeks,
+        hours_per_week: sampleInput.hours_per_week,
+        removed_total: sampleRoadmap.removed_total,
+      })).toEqual(sampleRoadmap);
+    });
+
+    it("schedules only the selected sample items and uses the session removal count", async () => {
+      const { requirements } = await analyze(sampleInput);
+      const [selected] = (samplePlans.R2 as PlanResponse).plan_items;
+      const result = await roadmap({
+        requirements, items: [selected], weeks: 24, hours_per_week: 10, removed_total: 1,
+      });
+      expect(result.scheduled.map((item) => item.item_id)).toEqual([selected.item_id]);
+      expect(result.over_deadline).toEqual([]);
+      expect(result.removed_total).toBe(1);
     });
   });
 
@@ -159,15 +171,12 @@ describe("api client", () => {
       global.fetch = vi.fn().mockRejectedValue(new Error("Network failed"));
 
       const req: AnalyzeRequest = {
-        jds: ["sample jd"],
-        resume: "sample resume",
-        weeks: 12,
-        hours_per_week: 10,
+        ...sampleInput,
         sample: true,
       };
 
       const res = await analyze(req);
-      expect(res).toEqual(mockAnalyze);
+      expect(res).toEqual(sampleAnalysis);
     });
   });
 });

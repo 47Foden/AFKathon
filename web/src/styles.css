@@ -1,0 +1,124 @@
+:root {
+  color: #172233;
+  background: #f2f5f9;
+  font-family: system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+a { color: #184eb0; }
+p { margin-block: 0.5rem; }
+h1, h2, h3, h4 { line-height: 1.3; }
+h1, h3, h4 { margin-block: 0 0.5rem; }
+
+.app-container {
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: clamp(0.75rem, 4vw, 2rem);
+  overflow-wrap: anywhere;
+}
+
+header {
+  border-bottom: 1px solid #b9c5d4;
+  padding-bottom: 0.75rem;
+}
+
+form fieldset {
+  display: grid;
+  gap: 0.75rem;
+  min-inline-size: 0;
+  padding: 1rem;
+  margin: 0;
+  border: 1px solid #b9c5d4;
+  border-radius: 0.75rem;
+  background: white;
+}
+
+form label { display: grid; gap: 0.25rem; }
+form button { justify-self: start; }
+.jd-field button { margin-top: 0.4rem; }
+
+button, textarea, input { font: inherit; }
+button {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid #254878;
+  border-radius: 0.4rem;
+  color: #17365f;
+  background: #eef4ff;
+  cursor: pointer;
+}
+
+button:disabled { opacity: 0.65; cursor: default; }
+
+button[type="submit"], [data-testid="btn-roadmap"] {
+  color: white;
+  background: #184eb0;
+}
+
+:focus-visible {
+  outline: 3px solid #125dd8;
+  outline-offset: 3px;
+}
+
+textarea, input[type="number"] {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #8293a9;
+  border-radius: 0.35rem;
+}
+
+textarea { resize: vertical; }
+input[type="number"] { max-width: 12rem; }
+
+.requirement-card, .request-error {
+  margin-block: 1rem;
+  padding: 1rem;
+  border: 1px solid #c4ceda;
+  border-radius: 0.75rem;
+  background: white;
+}
+
+.requirement-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.requirement-type { font-weight: 650; }
+.requirement-status { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.verdict, .badge {
+  padding: 0.15rem 0.55rem;
+  border-radius: 0.35rem;
+  font-weight: 650;
+}
+
+.badge { background: #e9edf3; }
+.verdict[data-verdict="충족"] { background: #d6f3e4; color: #115333; }
+.verdict[data-verdict="부분충족"] { background: #f9eab8; color: #654000; }
+.verdict[data-verdict="누락"] { background: #fae0de; color: #852720; }
+
+blockquote {
+  margin: 0;
+  padding-inline-start: 0.75rem;
+  border-inline-start: 0.2rem solid #8293a9;
+  white-space: pre-wrap;
+}
+
+.suggestions, .timeline, .checklist { padding-inline-start: 1.25rem; }
+.suggestions > li, .timeline > li, .checklist > li {
+  margin-block: 0.7rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: white;
+}
+
+.timeline > li { border-inline-start: 0.25rem solid #184eb0; }
+.week-range { color: #184580; font-weight: 650; }
+.request-error { border-color: #a7362d; }
+
+@media (max-width: 40rem) {
+  .requirement-columns { grid-template-columns: minmax(0, 1fr); }
+}
