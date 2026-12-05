@@ -5,3 +5,4 @@
 - data/sample/ 파일 부재로 schema/ 타입에 맞춘 임시 mock 데이터를 web/src/mocks/mockData.ts에 구축.
 - web/src/api.ts에 analyze, plan, roadmap 함수, 15초 타임아웃, ApiError 처리 및 mock/real 모드 단위 테스트 구현 완료.
 - 입력 검증과 예시 요청 플래그 확인
+- 갭 분석 요건과 이력 근거 표시
