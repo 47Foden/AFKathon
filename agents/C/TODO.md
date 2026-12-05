@@ -6,7 +6,7 @@
 - [x] V2·V3 `validatePlan` 구현: 제거와 건수 집계, 두 조건 동시 위반 시 V2로만 집계, `resource` 부착, 입력 순서 유지
 - [x] V2·V3 테스트: JD에 없는 요건, 카탈로그에 없는 자료, 둘 다 위반, LLM이 제목·URL을 섞어 보낸 경우 결과에서 빠지는지
 - [x] `roadmap/score.ts`: 점수 계산과 정렬 비교 함수(`requirement_id` 숫자 정렬 포함). 단위 테스트
-- [ ] `roadmap/index.ts`의 `buildRoadmap` 구현: 연속 시간축 배치, `start_week`·`end_week`, `over_deadline`, 체크리스트, `removed_total` 전달
+- [x] `roadmap/index.ts`의 `buildRoadmap` 구현: 연속 시간축 배치, `start_week`·`end_week`, `over_deadline`, 체크리스트, `removed_total` 전달
 - [ ] 로드맵 테스트: 주당 시간보다 큰 항목이 여러 주에 걸침, 경계(정확히 주당 시간만큼), 기간 초과, 항목 0개, 동점 정렬
 - [ ] 결정론 테스트: 같은 입력 2회 동일, 입력 배열을 섞어도 동일
 - [ ] 골든 테스트셋 연결: `data/golden/`이 있으면 각 세트의 함정이 모두 강등·제거되는지 확인하는 테스트 (없으면 건너뛰고 NOTES에 기록)
