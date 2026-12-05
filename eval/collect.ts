@@ -130,7 +130,8 @@ export async function collectGoldenOutputs(
     options.outputDir ??
     path.resolve(process.cwd(), "eval", "outputs", "pathguard");
   const fetchImpl = options.fetchImpl ?? fetch;
-  const timeoutMs = options.timeoutMs ?? 20_000;
+  // 서버 LLM 타임아웃(15초) + 1회 재시도(15초) + 여유(10초)
+  const timeoutMs = options.timeoutMs ?? 40_000;
 
   const setNames = listGoldenSetNames(goldenDir);
   if (setNames.length === 0) {

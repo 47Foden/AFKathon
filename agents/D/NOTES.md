@@ -14,3 +14,4 @@ DONE
 - [report] `eval/report.ts` 구현 및 `eval/report.md` 초기 생성: 발표 슬라이드용 핵심 지표 비교표, 세트별 상세, 측정 일시 출력. 결과 파일이 없어도 `"측정 전"` 표가 생성됨을 단위 테스트와 `npm run eval:report`로 확인.
 - [field-test] `eval/field-test.md` 작성: 3~5명 교차 순서(A/B) 진행 절차, 도구별 완료 기준, 측정 기록표 및 발표용 요약 집계표 포함.
 - [cleanup] `eval/edge-cases.test.ts`로 빈 결과·요건 0개·대소문자/공백/NFKC 차이 엣지 케이스 보강 및 `eval/README.md`에 명령어 한눈에 보기 표 추가. 전체 7개 테스트 파일(36건)과 `typecheck` 통과 확인.
+- [compat] 타 파트(A·B·C) 호환성 점검: A 서버 LLM 타임아웃(15초×2회 재시도)에 맞춰 `eval/collect.ts` 기본 타임아웃을 40초로 상향, C `validatePlan`과 동일하게 `eval/metrics.ts` ID 매칭을 엄격 비교로 통일, `eval/run-golden.ts` JSON 파싱 오류에 파일 경로 포함. `origin/AgentC` 구현과 시그니처·파일 충돌 없음 확인.

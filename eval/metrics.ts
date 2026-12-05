@@ -95,13 +95,13 @@ export function calcUntraceableItemCount(
   planItems: readonly PlanItemRef[],
   requirementIds: readonly string[],
 ): number {
-  const validIds = new Set(
-    requirementIds.map((id) => id.trim()).filter((id) => id.length > 0),
-  );
+  const validIds = new Set(requirementIds.filter((id) => id.trim().length > 0));
   let count = 0;
   for (const item of planItems) {
-    const reqId = item.requirement_id.trim();
-    if (reqId.length === 0 || !validIds.has(reqId)) {
+    if (
+      item.requirement_id.trim().length === 0 ||
+      !validIds.has(item.requirement_id)
+    ) {
       count += 1;
     }
   }
@@ -118,15 +118,15 @@ export function calcUnknownResourceCount(
 ): number {
   const validResourceIds = new Set(
     catalog
-      .map((entry) =>
-        typeof entry === "string" ? entry.trim() : entry.resource_id.trim(),
-      )
-      .filter((id) => id.length > 0),
+      .map((entry) => (typeof entry === "string" ? entry : entry.resource_id))
+      .filter((id) => id.trim().length > 0),
   );
   let count = 0;
   for (const item of planItems) {
-    const resId = item.resource_id.trim();
-    if (resId.length === 0 || !validResourceIds.has(resId)) {
+    if (
+      item.resource_id.trim().length === 0 ||
+      !validResourceIds.has(item.resource_id)
+    ) {
       count += 1;
     }
   }

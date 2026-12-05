@@ -108,7 +108,12 @@ function readJsonIfExists<T>(filePath: string): T | null {
     return null;
   }
   const content = fs.readFileSync(filePath, "utf-8");
-  return JSON.parse(content) as T;
+  try {
+    return JSON.parse(content) as T;
+  } catch (err) {
+    const detail = err instanceof Error ? err.message : String(err);
+    throw new Error(`JSON 파싱 오류 (${filePath}): ${detail}`);
+  }
 }
 
 function discoverGoldenSets(goldenDir: string): string[] {
