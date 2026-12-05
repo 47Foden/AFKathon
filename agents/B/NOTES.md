@@ -2,3 +2,5 @@
 
 <!-- 에이전트가 매 반복마다 배운 점, 판단 이유, BLOCKED 항목을 한두 줄씩 덧붙인다. 모두 끝나면 맨 위에 DONE -->
 - 3단계 상태(input -> analysis -> roadmap)를 갖춘 앱 뼈대 및 기본 렌더 스모크 테스트 구현 완료.
+- data/sample/ 파일 부재로 schema/ 타입에 맞춘 임시 mock 데이터를 web/src/mocks/mockData.ts에 구축.
+- web/src/api.ts에 analyze, plan, roadmap 함수, 15초 타임아웃, ApiError 처리 및 mock/real 모드 단위 테스트 구현 완료.
