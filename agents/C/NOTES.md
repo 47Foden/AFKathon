@@ -6,3 +6,4 @@
 - `validators/__fixtures__/v1-traps.ts`, `validators/v1.test.ts`: 지어낸 인용, 변형 인용, 이어붙인 인용, `null`/빈 인용 강등 및 공백·문장부호 차이 통과 검증 완료.
 - `validators/index.ts` (`validatePlan`): V2(`requirementIds`) 우선 검사 후 V3(`catalog`) 검사, 동시 위반 시 `untraceable`로만 집계, 허용 필드만 복사해 입력 순서대로 `resource` 부착.
 - `validators/v2v3.test.ts`: V2·V3 단독/동시 위반, LLM 주입 `title`/`url` 필드 제거, 입력 순서 유지 테스트 완료.
+- `roadmap/score.ts`: `localeCompare` 대신 로캘 독립적 코드포인트 비교 + 숫자 토큰 분리 비교를 사용해 `R2 < R10` 정렬의 결정론성 보장.
