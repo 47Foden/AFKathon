@@ -31,6 +31,29 @@ function expectUniqueTestIds(container: HTMLElement) {
 }
 
 describe("PathGuard example flow", () => {
+  it("starts the grading flow from prefilled inputs without loading the sample manually", async () => {
+    setApiModeForTest("mock");
+    const user = userEvent.setup();
+    render(<App />);
+
+    for (const [index, jd] of sampleInput.jds.entries()) {
+      expect(screen.getByRole("textbox", { name: `공고 ${index + 1}` })).toHaveValue(jd);
+    }
+    expect(screen.getByRole("textbox", { name: "내 이력" })).toHaveValue(sampleInput.resume);
+    expect(screen.getByRole("spinbutton", { name: "남은 기간(주)" })).toHaveValue(sampleInput.weeks);
+    expect(screen.getByRole("spinbutton", { name: "주당 학습 시간" })).toHaveValue(sampleInput.hours_per_week);
+
+    const analyzeButton = screen.getByTestId("btn-analyze");
+    expect(analyzeButton).toBeEnabled();
+    await user.click(analyzeButton);
+    await user.click((await screen.findAllByTestId(/^btn-plan-/))[0]);
+    await user.click((await screen.findAllByTestId(/^btn-add-/))[0]);
+    await user.click(screen.getByTestId("btn-roadmap"));
+
+    const timeline = await screen.findByRole("region", { name: "주차별 타임라인" });
+    expect(within(timeline).getAllByRole("listitem")).toHaveLength(1);
+  });
+
   it.each(["mock", "real"] as const)("reaches the timeline via all five buttons in %s mode", async (mode) => {
     setApiModeForTest(mode);
     const fetchStub = vi.fn().mockRejectedValue(new Error("offline"));

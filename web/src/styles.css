@@ -24,20 +24,104 @@ header {
   padding-bottom: 0.75rem;
 }
 
-form fieldset {
+.intake-form {
   display: grid;
-  gap: 0.75rem;
+  gap: 1rem;
   min-inline-size: 0;
-  padding: 1rem;
+  padding: 0;
   margin: 0;
-  border: 1px solid #b9c5d4;
+  border: 0;
+}
+
+.intake-toolbar { display: flex; justify-content: flex-end; }
+
+.intake-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.intake-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid #c4d0dc;
+  border-radius: 0.9rem;
+  background: white;
+  overflow: hidden;
+  box-shadow: 0 4px 12px #10253d08;
+}
+
+.intake-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 3.5rem;
+  padding: 0.75rem 1rem;
+  background: #14283e;
+  color: #fff;
+}
+
+.intake-panel-heading h3 { margin: 0; font-size: 1rem; }
+.entry-count {
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.35rem;
+  background: #30495f;
+  color: #e9f3fb;
+  font-size: 0.8rem;
+}
+
+.intake-panel-body { display: grid; gap: 0.85rem; padding: 1rem; }
+.jd-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+}
+.jd-field label { font-weight: 650; }
+.jd-field textarea { grid-column: 1 / -1; }
+.remove-job {
+  grid-column: 2;
+  padding: 0.2rem 0.45rem;
+  border-color: transparent;
+  background: transparent;
+  color: #465a70;
+  font-size: 0.8rem;
+}
+.remove-job:hover { background: #eef3f8; }
+.add-job { justify-self: start; }
+
+.resume-fields { flex: 1; grid-template-rows: minmax(0, 1fr) auto; }
+.resume-fields textarea { min-height: 14rem; }
+.resume-fields p { margin: 0; color: #465a70; font-size: 0.85rem; }
+
+.intake-form textarea, .intake-form input {
+  border-color: #a9b9ca;
+  background: #f8fafc;
+  color: #172233;
+}
+
+.intake-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #c4d0dc;
   border-radius: 0.75rem;
   background: white;
 }
 
-form label { display: grid; gap: 0.25rem; }
-form button { justify-self: start; }
-.jd-field button { margin-top: 0.4rem; }
+.study-settings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.study-settings label { display: grid; gap: 0.25rem; font-size: 0.9rem; font-weight: 650; }
+.intake-footer button { padding-inline: 1.15rem; }
 
 button, textarea, input { font: inherit; }
 button {
@@ -121,4 +205,54 @@ blockquote {
 
 @media (max-width: 40rem) {
   .requirement-columns { grid-template-columns: minmax(0, 1fr); }
+}
+
+.plan-suggestions {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid #d8e4e7;
+  border-radius: 0.75rem;
+  background: #f1f7f7;
+}
+
+.plan-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.45rem 1rem; }
+.plan-heading h4, .plan-heading p { margin: 0; }
+.plan-heading p { color: #405b63; font-size: 0.85rem; }
+.plan-requirement { margin: 0.65rem 0 0.9rem; color: #405b63; font-size: 0.9rem; }
+.plan-requirement strong { margin-inline-end: 0.45rem; color: #173e45; }
+
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.plan-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 0.9rem;
+  border: 1px solid #cbdcdd;
+  border-top: 3px solid #168075;
+  border-radius: 0.65rem;
+  background: white;
+}
+
+.plan-card-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem; }
+.plan-card-meta span { padding: 0.15rem 0.45rem; border-radius: 0.3rem; background: #edf5f4; color: #245a55; font-size: 0.8rem; font-weight: 650; }
+.plan-card h5 { margin: 0; font-size: 1rem; line-height: 1.4; }
+.plan-card dl { display: grid; gap: 0.7rem; margin: 0; font-size: 0.9rem; }
+.plan-card dt { margin-bottom: 0.15rem; font-weight: 700; color: #22414e; }
+.plan-card dd { margin: 0; }
+.plan-proof { padding: 0.55rem 0.65rem; border-radius: 0.4rem; background: #edf6f4; }
+.plan-card button { align-self: start; margin-top: auto; }
+
+@media (max-width: 42rem) {
+  .intake-grid { grid-template-columns: minmax(0, 1fr); }
+  .intake-toolbar { justify-content: flex-start; }
+  .intake-footer > * { width: 100%; }
 }
