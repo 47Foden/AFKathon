@@ -10,3 +10,4 @@
 - [trap-check] `eval/trap-check.ts` 구현: 골든 `traps`를 `충족` + `fake_quote` 가짜 `AnalysisOutput`으로 생성해 `validateAnalysis` 결과를 집계. 테스트 시 검증기 주입을 지원해 stub 상태에서도 집계 정확성을 독립 검증.
 - [run-golden] `eval/run-golden.ts` 구현: 골든 세트별 PathGuard·ChatGPT 결과 및 카탈로그를 읽어 4개 지표와 전체 요약을 집계. 미측정 결과는 `null`로 보관해 출력 시 `"측정 전"`으로 표시하며, PathGuard 함정 검증은 코드 기반이므로 `input.json`과 `answer.traps`가 있으면 독립 집계.
 - [report] `eval/report.ts` 구현 및 `eval/report.md` 초기 생성: 발표 슬라이드용 핵심 지표 비교표, 세트별 상세, 측정 일시 출력. 결과 파일이 없어도 `"측정 전"` 표가 생성됨을 단위 테스트와 `npm run eval:report`로 확인.
+- [field-test] `eval/field-test.md` 작성: 3~5명 교차 순서(A/B) 진행 절차, 도구별 완료 기준, 측정 기록표 및 발표용 요약 집계표 포함.
