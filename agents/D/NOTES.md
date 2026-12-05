@@ -6,3 +6,4 @@
 - [metrics] `eval/metrics.ts`에 4개 핵심 지표 순수 함수 구현. 키워드 비교는 NFKC + 소문자 + 공백 제거 정규화를 적용하고, 분모가 0인 비율 지표는 `rate: null`로 처리.
 - [readme] `eval/README.md`에 ChatGPT 수동 정리 JSON 형식(`detected_gaps`, `items[].linked_to_jd`, `items[].resource_exists`, 선택적 `traps`)과 공정 측정 절차를 문서화. 이력 원문은 보관 파일에서 제외하도록 명시.
 - [chatgpt-prompt] `eval/chatgpt-prompt.md` 작성: 지어내기 금지, JD 원문 근거·실제 자료 링크·완료 증빙 포함 요구와 `{{GOLDEN_INPUT_JSON}}` 자리 표시 제공.
+- [collect] `eval/collect.ts` 구현: 골든 세트별 `/api/analyze` → 누락·부분충족 요건별 `/api/plan` 호출 후 `{ analyze, plans }`만 저장(이력 원문 비저장). 서버 미실행·세트 없음 시 안내 출력 후 종료 코드 0 반환. `PATHGUARD_SERVER_URL` 환경변수로 서버 URL 재정의 가능.
