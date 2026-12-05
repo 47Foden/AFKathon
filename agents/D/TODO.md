@@ -7,6 +7,6 @@
 - [x] `eval/collect.ts`: 실행 중인 서버(`http://localhost:3001`)에 골든 세트마다 analyze → 누락·부분충족 요건 전부 plan을 호출해 `eval/outputs/pathguard/<세트>.json` 저장. 서버가 없으면 안내 후 종료 코드 0
 - [x] `eval/trap-check.ts`: 골든 `traps`로 가짜 LLM 출력(해당 요건을 `충족` + `fake_quote`)을 만들어 `validateAnalysis`에 넣고 강등 여부를 집계하는 함수. 지금은 stub이라 0%가 나와도 정상이며, 테스트는 함수가 결과를 올바르게 **집계**하는지만 검사
 - [x] `eval/run-golden.ts`: 세트마다 PathGuard·ChatGPT 결과를 읽어 지표 계산, 결과 파일이 없으면 해당 칸 "측정 전"
-- [ ] `eval/report.ts`: `eval/report.md` 생성. 지표 × (PathGuard, ChatGPT) 비교표, 세트별 상세, 측정 일시. 발표 슬라이드에 바로 붙일 수 있게 간결하게
+- [x] `eval/report.ts`: `eval/report.md` 생성. 지표 × (PathGuard, ChatGPT) 비교표, 세트별 상세, 측정 일시. 발표 슬라이드에 바로 붙일 수 있게 간결하게
 - [ ] `eval/field-test.md`: 현장 참가자 3~5명 측정 양식(참가자, 도구, 시작·완료 시각, 로드맵 완성 여부, 한 줄 소감)과 진행 순서
 - [ ] 정리: 엣지 케이스 테스트(빈 결과, 요건 0개, 키워드 대소문자·공백 차이), `eval/README.md`에 명령어 한눈에 보기
