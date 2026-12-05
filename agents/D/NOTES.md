@@ -1,3 +1,5 @@
+DONE
+
 # NOTES — 에이전트 D
 
 <!-- 에이전트가 매 반복마다 배운 점, 판단 이유, BLOCKED 항목을 한두 줄씩 덧붙인다. 모두 끝나면 맨 위에 DONE -->
@@ -11,3 +13,4 @@
 - [run-golden] `eval/run-golden.ts` 구현: 골든 세트별 PathGuard·ChatGPT 결과 및 카탈로그를 읽어 4개 지표와 전체 요약을 집계. 미측정 결과는 `null`로 보관해 출력 시 `"측정 전"`으로 표시하며, PathGuard 함정 검증은 코드 기반이므로 `input.json`과 `answer.traps`가 있으면 독립 집계.
 - [report] `eval/report.ts` 구현 및 `eval/report.md` 초기 생성: 발표 슬라이드용 핵심 지표 비교표, 세트별 상세, 측정 일시 출력. 결과 파일이 없어도 `"측정 전"` 표가 생성됨을 단위 테스트와 `npm run eval:report`로 확인.
 - [field-test] `eval/field-test.md` 작성: 3~5명 교차 순서(A/B) 진행 절차, 도구별 완료 기준, 측정 기록표 및 발표용 요약 집계표 포함.
+- [cleanup] `eval/edge-cases.test.ts`로 빈 결과·요건 0개·대소문자/공백/NFKC 차이 엣지 케이스 보강 및 `eval/README.md`에 명령어 한눈에 보기 표 추가. 전체 7개 테스트 파일(36건)과 `typecheck` 통과 확인.

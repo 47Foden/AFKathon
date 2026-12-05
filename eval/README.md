@@ -2,6 +2,17 @@
 
 발표에서 **"근거 없는 항목 0건, 실재하지 않는 자료 0건"**을 재현 가능한 숫자로 검증하기 위한 측정·점검 도구 모음입니다.
 
+## 명령어 한눈에 보기
+
+| 명령어 | 실행 파일 | 설명 |
+| --- | --- | --- |
+| `npm run eval:catalog` | `eval/catalog-lint.ts` | `data/catalog.json` 스키마·중복 ID·`https://`·미래 날짜 검사 및 태그별 집계 (문제 시 종료 코드 1) |
+| `npm run eval:collect` | `eval/collect.ts` | 실행 중인 서버(`http://localhost:3001`)에 골든 세트를 호출해 `eval/outputs/pathguard/<세트>.json` 저장 (서버 미실행 시 안내 후 종료 코드 0) |
+| `npm run eval:golden` | `eval/run-golden.ts` | 골든 세트별 PathGuard·ChatGPT 결과를 읽어 4개 지표 계산 및 콘솔 요약 출력 |
+| `npm run eval:report` | `eval/report.ts` | 발표 슬라이드용 비교표가 담긴 `eval/report.md` 생성 (결과 파일이 없어도 `"측정 전"` 표 생성) |
+| `npm test` | `eval/*.test.ts` | 평가 도구 단위·엣지 케이스 테스트 실행 |
+| `npm run typecheck` | `tsc --noEmit` | 전체 TypeScript 타입 검사 |
+
 ## 디렉터리 및 파일 규칙
 
 | 경로 | 설명 | 작성 주체 |
