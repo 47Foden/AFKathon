@@ -2,7 +2,7 @@ import React, { useState } from "react";
 
 import type { AnalyzeRequest, PlanResponse, RoadmapResponse } from "../../schema/api";
 import type { ValidatedPlanItem, ValidatedRequirement } from "../../schema/types";
-import { analyze, plan, roadmap } from "./api";
+import { analyze, ApiClientError, plan, roadmap } from "./api";
 import { PlanSuggestions, RequirementCard } from "./AnalysisView";
 import { InputForm } from "./InputForm";
 import { RoadmapView } from "./RoadmapView";
@@ -21,31 +21,43 @@ export function App() {
     (total, { removed }) => total + removed.untraceable + removed.unknown_resource, 0,
   );
   const [finalRoadmap, setFinalRoadmap] = useState<RoadmapResponse | null>(null);
-  const [error, setError] = useState("");
-  const [pending, setPending] = useState(false);
+  const [failure, setFailure] = useState<{
+    message: string;
+    retry: () => void;
+    refreshRoadmap: boolean;
+  } | null>(null);
+  const [pending, setPending] = useState<string | null>(null);
 
-  async function startAnalysis(input: AnalyzeRequest) {
-    setPending(true);
-    setError("");
+  async function runRequest(label: string, action: () => Promise<void>, refreshRoadmap = false) {
+    setPending(label);
+    setFailure(null);
     try {
+      await action();
+    } catch (error) {
+      setFailure({
+        message: error instanceof ApiClientError ? error.message : "요청에 실패했습니다.",
+        retry: () => void runRequest(label, action),
+        refreshRoadmap,
+      });
+    } finally {
+      setPending(null);
+    }
+  }
+
+  function startAnalysis(input: AnalyzeRequest) {
+    void runRequest("갭을 분석하고 있습니다.", async () => {
       const result = await analyze(input);
       setRequest(input);
       setPlans({});
       setSelected([]);
       setRequirements(result.requirements);
       setStage("analysis");
-    } catch (failure) {
-      setError(failure instanceof Error ? failure.message : "갭 분석에 실패했습니다.");
-    } finally {
-      setPending(false);
-    }
+    });
   }
 
-  async function loadPlan(requirementId: string) {
+  function loadPlan(requirementId: string) {
     if (!request) return;
-    setPending(true);
-    setError("");
-    try {
+    void runRequest("학습 계획을 불러오고 있습니다.", async () => {
       const result = await plan({
         requirement_id: requirementId,
         requirements,
@@ -53,11 +65,7 @@ export function App() {
         sample: request.sample,
       });
       setPlans((previous) => ({ ...previous, [requirementId]: result }));
-    } catch (failure) {
-      setError(failure instanceof Error ? failure.message : "학습 계획을 불러오지 못했습니다.");
-    } finally {
-      setPending(false);
-    }
+    });
   }
 
   function selectItem(item: ValidatedPlanItem) {
@@ -66,11 +74,9 @@ export function App() {
       : [...previous, item]);
   }
 
-  async function openRoadmap() {
+  function openRoadmap() {
     if (!request || selected.length === 0) return;
-    setPending(true);
-    setError("");
-    try {
+    void runRequest("로드맵을 만들고 있습니다.", async () => {
       const result = await roadmap({
         requirements,
         items: selected,
@@ -80,11 +86,7 @@ export function App() {
       }, request.sample);
       setFinalRoadmap(result);
       setStage("roadmap");
-    } catch (failure) {
-      setError(failure instanceof Error ? failure.message : "로드맵을 불러오지 못했습니다.");
-    } finally {
-      setPending(false);
-    }
+    }, true);
   }
 
   return (
@@ -95,11 +97,20 @@ export function App() {
       </header>
 
       <main>
-        {error && <p role="alert">{error}</p>}
+        {pending && <p role="status">{pending}</p>}
+        {failure && (
+          <div className="request-error">
+            <p role="alert">{failure.message}</p>
+            <button type="button" disabled={!!pending}
+              onClick={failure.refreshRoadmap ? openRoadmap : failure.retry}>
+              다시 시도
+            </button>
+          </div>
+        )}
         {stage === "input" && (
           <section data-testid="stage-input">
             <h2>1단계: 공고 및 이력 입력</h2>
-            <InputForm onAnalyze={startAnalysis} pending={pending} />
+            <InputForm onAnalyze={startAnalysis} pending={!!pending} />
           </section>
         )}
 
@@ -112,21 +123,21 @@ export function App() {
               return (
                 <RequirementCard key={id} requirement={requirement}>
                   {requirement.verdict !== "충족" && (
-                    <button type="button" data-testid={`btn-plan-${id}`} disabled={pending || !!suggestion}
+                    <button type="button" data-testid={`btn-plan-${id}`} disabled={!!pending || !!suggestion}
                       onClick={() => void loadPlan(id)}>
                       학습 계획 받기
                     </button>
                   )}
                   {suggestion && (
                     <PlanSuggestions plan={suggestion} requirementText={requirement.text}
-                      selectedIds={selectedIds} onAdd={selectItem} pending={pending} />
+                      selectedIds={selectedIds} onAdd={selectItem} pending={!!pending} />
                   )}
                 </RequirementCard>
               );
             })}
             <div>
               <p>선택한 항목 {selected.length}개 · 검증기가 제거한 항목 {removedTotal}개</p>
-              <button data-testid="btn-roadmap" disabled={pending || selected.length === 0} onClick={() => void openRoadmap()}>
+              <button data-testid="btn-roadmap" disabled={!!pending || selected.length === 0} onClick={() => void openRoadmap()}>
                 최종 로드맵 확인
               </button>
             </div>

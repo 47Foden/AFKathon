@@ -86,6 +86,9 @@ async function requestWithTimeout<T>(
       throw new ApiClientError(errObj.code, errObj.message);
     }
 
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+      throw new ApiClientError("LLM_BAD_OUTPUT", "서버 응답을 읽을 수 없습니다.");
+    }
     return data as T;
   } catch (err: unknown) {
     if (err instanceof ApiClientError) {
@@ -99,7 +102,7 @@ async function requestWithTimeout<T>(
     }
     throw new ApiClientError(
       "INTERNAL",
-      err instanceof Error ? err.message : "네트워크 오류가 발생했습니다."
+      "서버에 연결할 수 없습니다. 연결 상태를 확인해 주세요."
     );
   } finally {
     clearTimeout(timer);
