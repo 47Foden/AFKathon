@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import request from "supertest";
 import { describe, expect, it } from "vitest";
-import type { AnalyzeResponse, PlanResponse, SampleInput } from "../schema/api";
+import type { AnalyzeResponse, PlanResponse, RoadmapResponse, SampleInput } from "../schema/api";
 import { createApp } from "./app";
 import { loadRealDeps } from "./index";
 
@@ -52,6 +52,38 @@ describe("sample: true with real data/sample files", () => {
       expect(res.status).toBe(200);
       expect(res.body).toEqual({ ...plans[requirementId], source: "cache" });
     }
+  });
+
+  it("POST /api/roadmap with only sample: true answers with roadmap.json", async () => {
+    const expected = readSample<RoadmapResponse>("roadmap.json");
+
+    const res = await request(app).post("/api/roadmap").send({ sample: true });
+
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual(expected);
+  });
+
+  it("POST /api/roadmap with every cached plan item reproduces roadmap.json", async () => {
+    const analyze = readSample<AnalyzeResponse>("analyze.json");
+    const plans = Object.values(readSample<Record<string, PlanResponse>>("plan.json"));
+    const expected = readSample<RoadmapResponse>("roadmap.json");
+    const removedTotal = plans.reduce(
+      (sum, p) => sum + p.removed.untraceable + p.removed.unknown_resource,
+      0,
+    );
+
+    const res = await request(app)
+      .post("/api/roadmap")
+      .send({
+        requirements: analyze.requirements,
+        items: plans.flatMap((p) => p.plan_items),
+        weeks: input.weeks,
+        hours_per_week: input.hours_per_week,
+        removed_total: removedTotal,
+      });
+
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual(expected);
   });
 
   it("cached plan items only use resources that exist in the real catalog", () => {
