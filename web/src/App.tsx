@@ -6,6 +6,7 @@ import { analyze, ApiClientError, plan, roadmap } from "./api";
 import { PlanSuggestions, RequirementCard } from "./AnalysisView";
 import { InputForm } from "./InputForm";
 import { RoadmapView } from "./RoadmapView";
+import "./styles.css";
 
 export type AppStage = "input" | "analysis" | "roadmap";
 
@@ -90,7 +91,7 @@ export function App() {
   }
 
   return (
-    <div className="app-container" style={{ fontFamily: "sans-serif", padding: "1rem" }}>
+    <div className="app-container">
       <header>
         <h1>PathGuard</h1>
         <p>지어내지 않는 취업 커리큘럼 생성기</p>
