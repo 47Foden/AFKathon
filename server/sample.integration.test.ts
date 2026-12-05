@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import request from "supertest";
 import { describe, expect, it } from "vitest";
-import type { AnalyzeResponse, SampleInput } from "../schema/api";
+import type { AnalyzeResponse, PlanResponse, SampleInput } from "../schema/api";
 import { createApp } from "./app";
 import { loadRealDeps } from "./index";
 
@@ -33,5 +33,34 @@ describe("sample: true with real data/sample files", () => {
 
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ ...expected, source: "cache" });
+  });
+
+  it("POST /api/plan answers with plan.json[requirement_id] for every cached requirement", async () => {
+    const analyze = readSample<AnalyzeResponse>("analyze.json");
+    const plans = readSample<Record<string, PlanResponse>>("plan.json");
+    const ids = Object.keys(plans);
+    expect(ids.length).toBeGreaterThan(0);
+
+    for (const requirementId of ids) {
+      const res = await request(app).post("/api/plan").send({
+        requirement_id: requirementId,
+        requirements: analyze.requirements,
+        resume: input.resume,
+        sample: true,
+      });
+
+      expect(res.status).toBe(200);
+      expect(res.body).toEqual({ ...plans[requirementId], source: "cache" });
+    }
+  });
+
+  it("cached plan items only use resources that exist in the real catalog", () => {
+    const plans = readSample<Record<string, PlanResponse>>("plan.json");
+    const catalogIds = new Set((deps.catalog ?? []).map((c) => c.resource_id));
+    for (const plan of Object.values(plans)) {
+      for (const item of plan.plan_items) {
+        expect(catalogIds.has(item.resource_id)).toBe(true);
+      }
+    }
   });
 });

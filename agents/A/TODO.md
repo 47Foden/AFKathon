@@ -6,7 +6,7 @@
 - [x] `server/prompts/analyze.ts`: JD에서 요건을 뽑아 `필수`/`우대`로 나누고, 이력과 대조해 판정하는 프롬프트. JSON만 출력, `evidence_quote`는 이력 문장을 **그대로 복사**(요약 금지), 근거가 없으면 `null`, JD 밖 회사 정보 금지. 프롬프트 생성 함수 단위 테스트
 - [x] `POST /api/analyze`: 요청 검증(JD 1~3개, 빈 이력 거절 → `BAD_REQUEST`) → `sample`이면 캐시 → 아니면 LLM → `AnalysisOutputSchema` → `validateAnalysis` → `AnalyzeResponse`
 - [x] `server/prompts/plan.ts`: 요건 하나와 카탈로그 목록(`resource_id`, `title`, `tags`, `est_hours`)을 주고 1~3개 학습 항목을 고르게 하는 프롬프트. `resource_id`는 목록 안에서만, 제목·URL 출력 금지, `proof_of_skill`은 지원서에 쓸 수 있는 결과물로
-- [ ] `POST /api/plan`: `sample`이면 `data/sample/plan.json[requirement_id]` → 아니면 LLM → `PlanOutputSchema` → `item_id`를 `{requirement_id}-{n}`으로 다시 매김 → `validatePlan(items, requirementIds, catalog)` → `PlanResponse`. 대상 요건이 `충족`이면 `BAD_REQUEST`
+- [x] `POST /api/plan`: `sample`이면 `data/sample/plan.json[requirement_id]` → 아니면 LLM → `PlanOutputSchema` → `item_id`를 `{requirement_id}-{n}`으로 다시 매김 → `validatePlan(items, requirementIds, catalog)` → `PlanResponse`. 대상 요건이 `충족`이면 `BAD_REQUEST`
 - [ ] `POST /api/roadmap`: `buildRoadmap(input)` 결과 반환 (LLM 없음). 입력 검증(주·시간이 양수)
 - [ ] 오류 응답 통일: 모든 오류는 `ApiError` 형식 + 한국어 메시지. `sample` 요청 중 예외가 나면 캐시로 대체
 - [ ] 이력 비저장 점검: 로그에 요청 바디·이력 원문을 출력하지 않는지 테스트로 확인

@@ -8,3 +8,4 @@
 - [5] main을 병합해 실제 `data/sample/`·`data/catalog.json`이 생겼다. `sample: true`는 요청 바디 검증보다 먼저 처리해 바디가 불완전해도 캐시로 응답한다(SPEC 7 "예시 플로우는 오류가 나도 캐시로 대체"). 캐시 파일이 없을 때만 `INTERNAL`.
 - [5] LLM이 `requirement_id`를 중복·누락해도 V2와 정렬이 ID에 기대므로 서버가 등장 순서대로 `R1..Rn`을 다시 매긴다. 검증기가 없으면 V1을 건너뛰지 않고 `INTERNAL`을 돌려준다. 오류 응답의 메시지에는 입력값·예외 원문을 넣지 않는다.
 - [6] 계획 프롬프트에는 카탈로그의 `resource_id`·`title`·`tags`·`est_hours`만 JSON 한 줄씩 넣고 URL은 주지 않는다. 맞는 자료가 없으면 지어내지 말고 빈 배열을 내게 했다(스키마도 0개 허용). 이력은 이미 아는 내용을 재추천하지 않도록 참고용으로만 넣는다.
+- [7] `item_id`는 대상 요건 기준 `{target}-{n}`으로 매기되 항목의 `requirement_id`는 LLM 값 그대로 둔다(예시 데이터의 R8-2 → R12처럼 V2가 잡아야 하므로). `validatePlan`에는 요청에 실린 전체 요건 ID를 넘긴다(SPEC V2 "추출된 요건 목록"). sample 요청은 `requirement_id`만 있으면 되고, 캐시에 없는 요건(충족 요건 포함, `__proto__` 등)은 `BAD_REQUEST`.

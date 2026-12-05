@@ -2,6 +2,7 @@ import express, { type Express } from "express";
 import type { AppDeps } from "./deps";
 import { errorHandler, notFoundHandler } from "./errors";
 import { createAnalyzeHandler } from "./routes/analyze";
+import { createPlanHandler } from "./routes/plan";
 
 export type { AppDeps, AppValidators, BuildRoadmapFn, RoadmapDep, SampleData } from "./deps";
 
@@ -18,6 +19,7 @@ export function createApp(deps: AppDeps = {}): Express {
   });
 
   app.post("/api/analyze", createAnalyzeHandler(deps));
+  app.post("/api/plan", createPlanHandler(deps));
 
   app.use("/api", notFoundHandler);
   app.use(errorHandler);

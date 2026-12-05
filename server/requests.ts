@@ -1,10 +1,22 @@
 import { z } from "zod";
+import { RequirementSchema } from "../schema/zod";
 import { badRequest } from "./errors";
 
 /** 요청 바디 검증 실패 시 기본 안내 문구 */
 const FALLBACK_MESSAGE = "요청 형식이 올바르지 않습니다. 입력 내용을 확인해 주세요.";
 
-const isNotBlank = (value: string) => value.trim().length > 0;
+/** 분석 결과(requirements)가 깨져 있을 때 안내 문구 */
+export const REQUIREMENTS_FALLBACK_MESSAGE =
+  "분석 결과(requirements) 형식이 올바르지 않습니다. 갭 분석을 다시 실행해 주세요.";
+
+export const isNotBlank = (value: string) => value.trim().length > 0;
+
+/** 검증(V1)을 거친 요건. 클라이언트가 분석 결과를 그대로 다시 보낸다. */
+export const ValidatedRequirementSchema = RequirementSchema.extend({
+  badge: z.enum(["원문 근거 일치", "보완 필요"]),
+  original_verdict: z.enum(["충족", "부분충족", "누락"]),
+  downgraded: z.boolean(),
+});
 
 export const AnalyzeRequestSchema = z.object(
   {
@@ -37,15 +49,44 @@ export const AnalyzeRequestSchema = z.object(
 
 export type ParsedAnalyzeRequest = z.infer<typeof AnalyzeRequestSchema>;
 
+const requirementIdField = z
+  .string({ error: "학습 계획을 받을 요건(requirement_id)을 지정해 주세요." })
+  .refine(isNotBlank, { error: "학습 계획을 받을 요건(requirement_id)을 지정해 주세요." });
+
+export const PlanRequestSchema = z.object(
+  {
+    requirement_id: requirementIdField,
+    requirements: z
+      .array(ValidatedRequirementSchema, { error: "분석 결과(requirements)를 함께 보내 주세요." })
+      .min(1, { error: "분석 결과(requirements)가 비어 있습니다. 갭 분석을 먼저 실행해 주세요." }),
+    resume: z.string({ error: "이력(resume)을 함께 보내 주세요." }),
+    sample: z.boolean({ error: "sample 값은 true 또는 false여야 합니다." }).optional(),
+  },
+  { error: "요청 본문은 JSON 객체여야 합니다." },
+);
+
+export type ParsedPlanRequest = z.infer<typeof PlanRequestSchema>;
+
+/** sample 요청에서 requirement_id만 꺼낸다 */
+export function readSampleRequirementId(body: unknown): string {
+  const raw = (body as { requirement_id?: unknown }).requirement_id;
+  return parseBody(requirementIdField, raw);
+}
+
 /**
  * 스키마로 요청 바디를 검증한다. 실패하면 첫 번째 문제를 한국어 문구로 담아 `BAD_REQUEST`를 던진다.
  * 오류 메시지에 입력값 자체는 넣지 않는다(이력 원문이 응답·로그로 새지 않도록).
+ * `fallbackMessage`는 스키마에 따로 문구를 달지 않은 깊은 필드가 틀렸을 때 쓰인다.
  */
-export function parseBody<T>(schema: z.ZodType<T>, body: unknown): T {
-  const result = schema.safeParse(body, { error: () => FALLBACK_MESSAGE });
+export function parseBody<T>(
+  schema: z.ZodType<T>,
+  body: unknown,
+  fallbackMessage: string = FALLBACK_MESSAGE,
+): T {
+  const result = schema.safeParse(body, { error: () => fallbackMessage });
   if (!result.success) {
     const first = result.error.issues[0];
-    throw badRequest(first?.message || FALLBACK_MESSAGE);
+    throw badRequest(first?.message || fallbackMessage);
   }
   return result.data;
 }
