@@ -10,3 +10,4 @@
 - `roadmap/index.ts` (`buildRoadmap`): 요건 미매칭 항목은 버리지 않고 `requirement_text: ""`, `requirement_type: "우대"`, `score: 0`으로 후순위 배치. `est_hours === 0`일 때 `end_week = start_week` 보정.
 - `roadmap/index.test.ts`: 다주 걸침, 주당 시간 경계, 기간 초과 후 시간축 연속성, 0개 항목, 동점 정렬, 요건 미매칭 보존 테스트 완료.
 - `roadmap/determinism.test.ts`: 동일 입력 반복 실행, `requirements`/`items` 배열 셔플 시 동일 출력, 입력 불변성 검증 완료.
+- `validators/golden.test.ts`: `data/golden/` 디렉터리에 아직 골든 세트가 없어(`.gitkeep`만 존재) 실제 세트 검증은 건너뛰고(skip 대신 빈 배열 확인 + 인라인 골든 스키마 검증), 세트 추가 시 자동 실행되도록 연결.
