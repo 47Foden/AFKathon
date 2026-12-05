@@ -18,6 +18,17 @@ export class LlmError extends Error {
   }
 }
 
+/** LLM 설정 문제(키 없음 등). 재시도해도 소용없으므로 바로 실패시키고 `INTERNAL`로 응답한다. */
+export class LlmConfigError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "LlmConfigError";
+  }
+}
+
+export const MISSING_KEY_MESSAGE =
+  "AI 키(LLM_API_KEY)가 설정되지 않아 분석할 수 없습니다. '예시 공고·이력으로 체험하기'로 체험해 주세요.";
+
 export interface LlmClient {
   generateJson<T>(prompt: string, schema: z.ZodType<T>): Promise<T>;
 }
@@ -143,8 +154,17 @@ export function createGeminiLlmClient(options: GeminiLlmOptions = {}): LlmClient
     },
   };
 
-  return createRetryingLlmClient(caller, {
+  const retrying = createRetryingLlmClient(caller, {
     timeoutMs: options.timeoutMs,
     maxRetries: options.maxRetries,
   });
+
+  return {
+    async generateJson<T>(prompt: string, schema: z.ZodType<T>): Promise<T> {
+      if (!(options.apiKey ?? process.env.LLM_API_KEY)) {
+        throw new LlmConfigError(MISSING_KEY_MESSAGE);
+      }
+      return retrying.generateJson(prompt, schema);
+    },
+  };
 }

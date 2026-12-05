@@ -1,6 +1,6 @@
 import type { ErrorRequestHandler, RequestHandler } from "express";
 import type { ApiError } from "../schema/api";
-import { LlmError } from "./llm";
+import { LlmConfigError, LlmError } from "./llm";
 
 export type ApiErrorCode = ApiError["error"]["code"];
 
@@ -76,6 +76,9 @@ export function toApiError(err: unknown): { status: number; body: ApiError } {
   }
   if (err instanceof LlmError) {
     return { status: DEFAULT_STATUS[err.code], body: apiErrorBody(err.code) };
+  }
+  if (err instanceof LlmConfigError) {
+    return { status: 500, body: apiErrorBody("INTERNAL", err.message) };
   }
   const status = clientErrorStatus(err);
   if (status !== undefined) {
