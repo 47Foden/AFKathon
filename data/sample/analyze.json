@@ -1,0 +1,85 @@
+{
+  "requirements": [
+    {
+      "requirement_id": "R1",
+      "text": "Java 또는 Kotlin 기반 서버 개발 역량",
+      "type": "필수",
+      "verdict": "충족",
+      "evidence_quote": "Java로 콘솔 기반 도서 대출 관리 프로그램을 혼자 개발했다.",
+      "badge": "원문 근거 일치",
+      "original_verdict": "충족",
+      "downgraded": false
+    },
+    {
+      "requirement_id": "R2",
+      "text": "Spring Boot 기반 REST API 개발 경험",
+      "type": "필수",
+      "verdict": "부분충족",
+      "evidence_quote": "웹프로그래밍 수업 팀 프로젝트에서 Spring Boot로 게시판 REST API를 만들었다.",
+      "badge": "원문 근거 일치",
+      "original_verdict": "부분충족",
+      "downgraded": false
+    },
+    {
+      "requirement_id": "R3",
+      "text": "RDBMS(MySQL 등) 스키마 설계 및 SQL 활용 능력",
+      "type": "필수",
+      "verdict": "부분충족",
+      "evidence_quote": "데이터베이스 과목에서 MySQL로 수강신청 시스템 ERD를 설계하고 SQL 쿼리를 작성했다.",
+      "badge": "원문 근거 일치",
+      "original_verdict": "부분충족",
+      "downgraded": false
+    },
+    {
+      "requirement_id": "R4",
+      "text": "AWS 등 클라우드 환경에 서비스를 배포해 본 경험",
+      "type": "필수",
+      "verdict": "누락",
+      "evidence_quote": null,
+      "badge": "보완 필요",
+      "original_verdict": "누락",
+      "downgraded": false
+    },
+    {
+      "requirement_id": "R5",
+      "text": "Git을 활용한 협업 경험",
+      "type": "필수",
+      "verdict": "충족",
+      "evidence_quote": "팀 프로젝트에서 GitHub의 Pull Request와 코드 리뷰로 4인 팀 협업을 했다.",
+      "badge": "원문 근거 일치",
+      "original_verdict": "충족",
+      "downgraded": false
+    },
+    {
+      "requirement_id": "R6",
+      "text": "Docker 등 컨테이너 사용 경험",
+      "type": "우대",
+      "verdict": "누락",
+      "evidence_quote": null,
+      "badge": "보완 필요",
+      "original_verdict": "누락",
+      "downgraded": false
+    },
+    {
+      "requirement_id": "R7",
+      "text": "테스트 코드 작성 경험",
+      "type": "우대",
+      "verdict": "부분충족",
+      "evidence_quote": "JUnit으로 모든 API의 단위 테스트를 작성했다.",
+      "badge": "보완 필요",
+      "original_verdict": "충족",
+      "downgraded": true
+    },
+    {
+      "requirement_id": "R8",
+      "text": "Redis 등 캐시를 활용한 성능 개선 경험",
+      "type": "우대",
+      "verdict": "누락",
+      "evidence_quote": null,
+      "badge": "보완 필요",
+      "original_verdict": "누락",
+      "downgraded": false
+    }
+  ],
+  "source": "cache"
+}

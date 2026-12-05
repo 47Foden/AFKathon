@@ -1,0 +1,240 @@
+{
+  "R2": {
+    "plan_items": [
+      {
+        "item_id": "R2-1",
+        "requirement_id": "R2",
+        "resource_id": "C03",
+        "proof_of_skill": "인증과 페이징을 갖춘 REST API를 만들고 GitHub에 공개한 저장소",
+        "est_hours": 10,
+        "why": "수업 과제 수준의 경험을 실무형 API 설계로 넓힌다.",
+        "resource": {
+          "resource_id": "C03",
+          "title": "Spring 가이드: Building a RESTful Web Service",
+          "type": "실습",
+          "url": "https://spring.io/guides/gs/rest-service",
+          "tags": [
+            "REST API",
+            "Spring Boot"
+          ],
+          "est_hours": 2,
+          "checked_at": "2026-12-05"
+        }
+      },
+      {
+        "item_id": "R2-2",
+        "requirement_id": "R2",
+        "resource_id": "C05",
+        "proof_of_skill": "JPA로 연관관계를 매핑한 엔티티와 조회 API",
+        "est_hours": 8,
+        "why": "공고가 요구하는 Spring Boot 실무에서 JPA는 기본이다.",
+        "resource": {
+          "resource_id": "C05",
+          "title": "Spring 가이드: Accessing Data with JPA",
+          "type": "실습",
+          "url": "https://spring.io/guides/gs/accessing-data-jpa",
+          "tags": [
+            "JPA",
+            "Spring Boot",
+            "데이터베이스"
+          ],
+          "est_hours": 2,
+          "checked_at": "2026-12-05"
+        }
+      }
+    ],
+    "removed": {
+      "untraceable": 0,
+      "unknown_resource": 0
+    },
+    "source": "cache"
+  },
+  "R3": {
+    "plan_items": [
+      {
+        "item_id": "R3-1",
+        "requirement_id": "R3",
+        "resource_id": "C13",
+        "proof_of_skill": "인덱스 적용 전후 실행 계획(EXPLAIN) 비교 기록",
+        "est_hours": 6,
+        "why": "ERD 설계 경험에 쿼리 성능 관점을 더한다.",
+        "resource": {
+          "resource_id": "C13",
+          "title": "MySQL 8.4 레퍼런스: Optimization and Indexes",
+          "type": "공식 문서",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/optimization-indexes.html",
+          "tags": [
+            "MySQL",
+            "인덱스",
+            "데이터베이스"
+          ],
+          "est_hours": 4,
+          "checked_at": "2026-12-05"
+        }
+      }
+    ],
+    "removed": {
+      "untraceable": 0,
+      "unknown_resource": 0
+    },
+    "source": "cache"
+  },
+  "R4": {
+    "plan_items": [
+      {
+        "item_id": "R4-1",
+        "requirement_id": "R4",
+        "resource_id": "C19",
+        "proof_of_skill": "EC2에 배포해 외부에서 접속되는 API 주소",
+        "est_hours": 12,
+        "why": "필수 요건인 클라우드 배포 경험을 직접 만든다.",
+        "resource": {
+          "resource_id": "C19",
+          "title": "Get started with Amazon EC2",
+          "type": "실습",
+          "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html",
+          "tags": [
+            "AWS",
+            "클라우드",
+            "배포"
+          ],
+          "est_hours": 3,
+          "checked_at": "2026-12-05"
+        }
+      },
+      {
+        "item_id": "R4-2",
+        "requirement_id": "R4",
+        "resource_id": "C20",
+        "proof_of_skill": "RDS(MySQL)에 연결한 배포 서비스 구성도",
+        "est_hours": 6,
+        "why": "실서비스 배포는 관리형 데이터베이스 연결까지 포함한다.",
+        "resource": {
+          "resource_id": "C20",
+          "title": "Getting started with Amazon RDS",
+          "type": "실습",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_GettingStarted.html",
+          "tags": [
+            "AWS",
+            "클라우드",
+            "데이터베이스"
+          ],
+          "est_hours": 3,
+          "checked_at": "2026-12-05"
+        }
+      }
+    ],
+    "removed": {
+      "untraceable": 0,
+      "unknown_resource": 1
+    },
+    "source": "cache"
+  },
+  "R6": {
+    "plan_items": [
+      {
+        "item_id": "R6-1",
+        "requirement_id": "R6",
+        "resource_id": "C17",
+        "proof_of_skill": "Dockerfile로 이미지화한 Spring Boot 앱",
+        "est_hours": 6,
+        "why": "우대 요건인 컨테이너 경험을 쌓는다.",
+        "resource": {
+          "resource_id": "C17",
+          "title": "Docker 공식 학습 경로",
+          "type": "실습",
+          "url": "https://docs.docker.com/get-started/",
+          "tags": [
+            "Docker",
+            "컨테이너"
+          ],
+          "est_hours": 6,
+          "checked_at": "2026-12-05"
+        }
+      },
+      {
+        "item_id": "R6-2",
+        "requirement_id": "R6",
+        "resource_id": "C18",
+        "proof_of_skill": "앱과 MySQL을 함께 띄우는 docker-compose.yml",
+        "est_hours": 4,
+        "why": "로컬 개발 환경을 재현 가능하게 만든다.",
+        "resource": {
+          "resource_id": "C18",
+          "title": "Docker Compose 공식 문서",
+          "type": "공식 문서",
+          "url": "https://docs.docker.com/compose/",
+          "tags": [
+            "Docker",
+            "컨테이너"
+          ],
+          "est_hours": 3,
+          "checked_at": "2026-12-05"
+        }
+      }
+    ],
+    "removed": {
+      "untraceable": 0,
+      "unknown_resource": 0
+    },
+    "source": "cache"
+  },
+  "R7": {
+    "plan_items": [
+      {
+        "item_id": "R7-1",
+        "requirement_id": "R7",
+        "resource_id": "C08",
+        "proof_of_skill": "컨트롤러·서비스 테스트를 포함한 테스트 커버리지 리포트",
+        "est_hours": 8,
+        "why": "이력에 없는 테스트 경험을 실제로 만든다.",
+        "resource": {
+          "resource_id": "C08",
+          "title": "Spring Boot 테스트 공식 레퍼런스",
+          "type": "공식 문서",
+          "url": "https://docs.spring.io/spring-boot/reference/testing/index.html",
+          "tags": [
+            "테스트",
+            "Spring Boot"
+          ],
+          "est_hours": 6,
+          "checked_at": "2026-12-05"
+        }
+      }
+    ],
+    "removed": {
+      "untraceable": 0,
+      "unknown_resource": 0
+    },
+    "source": "cache"
+  },
+  "R8": {
+    "plan_items": [
+      {
+        "item_id": "R8-1",
+        "requirement_id": "R8",
+        "resource_id": "C16",
+        "proof_of_skill": "Redis 캐시 적용 전후 응답 시간 비교 기록",
+        "est_hours": 6,
+        "why": "우대 요건인 캐시 활용 경험을 수치로 보여준다.",
+        "resource": {
+          "resource_id": "C16",
+          "title": "Redis 시작하기",
+          "type": "공식 문서",
+          "url": "https://redis.io/docs/latest/get-started/",
+          "tags": [
+            "Redis",
+            "캐시"
+          ],
+          "est_hours": 4,
+          "checked_at": "2026-12-05"
+        }
+      }
+    ],
+    "removed": {
+      "untraceable": 1,
+      "unknown_resource": 0
+    },
+    "source": "cache"
+  }
+}
