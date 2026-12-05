@@ -4,7 +4,7 @@
 - [x] V1 `validateAnalysis` 구현: 부분 문자열 검사, 한 단계 강등, 배지, `original_verdict`, `downgraded`
 - [x] V1 함정 테스트: 지어낸 인용, 살짝 바꾼 인용, 다른 요건 문장을 붙인 인용은 강등 / 공백·문장부호만 다른 인용은 통과 / `null` 인용 처리 / 빈 인용 처리
 - [x] V2·V3 `validatePlan` 구현: 제거와 건수 집계, 두 조건 동시 위반 시 V2로만 집계, `resource` 부착, 입력 순서 유지
-- [ ] V2·V3 테스트: JD에 없는 요건, 카탈로그에 없는 자료, 둘 다 위반, LLM이 제목·URL을 섞어 보낸 경우 결과에서 빠지는지
+- [x] V2·V3 테스트: JD에 없는 요건, 카탈로그에 없는 자료, 둘 다 위반, LLM이 제목·URL을 섞어 보낸 경우 결과에서 빠지는지
 - [ ] `roadmap/score.ts`: 점수 계산과 정렬 비교 함수(`requirement_id` 숫자 정렬 포함). 단위 테스트
 - [ ] `roadmap/index.ts`의 `buildRoadmap` 구현: 연속 시간축 배치, `start_week`·`end_week`, `over_deadline`, 체크리스트, `removed_total` 전달
 - [ ] 로드맵 테스트: 주당 시간보다 큰 항목이 여러 주에 걸침, 경계(정확히 주당 시간만큼), 기간 초과, 항목 0개, 동점 정렬
