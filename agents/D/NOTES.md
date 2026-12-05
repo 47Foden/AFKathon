@@ -8,3 +8,4 @@
 - [chatgpt-prompt] `eval/chatgpt-prompt.md` 작성: 지어내기 금지, JD 원문 근거·실제 자료 링크·완료 증빙 포함 요구와 `{{GOLDEN_INPUT_JSON}}` 자리 표시 제공.
 - [collect] `eval/collect.ts` 구현: 골든 세트별 `/api/analyze` → 누락·부분충족 요건별 `/api/plan` 호출 후 `{ analyze, plans }`만 저장(이력 원문 비저장). 서버 미실행·세트 없음 시 안내 출력 후 종료 코드 0 반환. `PATHGUARD_SERVER_URL` 환경변수로 서버 URL 재정의 가능.
 - [trap-check] `eval/trap-check.ts` 구현: 골든 `traps`를 `충족` + `fake_quote` 가짜 `AnalysisOutput`으로 생성해 `validateAnalysis` 결과를 집계. 테스트 시 검증기 주입을 지원해 stub 상태에서도 집계 정확성을 독립 검증.
+- [run-golden] `eval/run-golden.ts` 구현: 골든 세트별 PathGuard·ChatGPT 결과 및 카탈로그를 읽어 4개 지표와 전체 요약을 집계. 미측정 결과는 `null`로 보관해 출력 시 `"측정 전"`으로 표시하며, PathGuard 함정 검증은 코드 기반이므로 `input.json`과 `answer.traps`가 있으면 독립 집계.
