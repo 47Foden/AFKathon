@@ -7,6 +7,7 @@ import type {
   RoadmapResponse,
   ApiError,
 } from "../../schema/api";
+import { buildRoadmap } from "../../roadmap";
 import sampleAnalysis from "../../data/sample/analyze.json";
 import samplePlans from "../../data/sample/plan.json";
 import sampleRoadmap from "../../data/sample/roadmap.json";
@@ -131,14 +132,31 @@ export async function plan(req: PlanRequest): Promise<PlanResponse> {
   }
 }
 
-export async function roadmap(req: RoadmapRequest): Promise<RoadmapResponse> {
-  if (getApiMode() === "mock") {
-    return cachedRoadmap;
-  }
+const cachedRoadmapItems = [...cachedRoadmap.scheduled, ...cachedRoadmap.over_deadline];
+const cachedPlanItems = new Map(
+  [...cachedPlans.values()].flatMap((plan) => plan.plan_items).map((item) => [item.item_id, item]),
+);
+
+function sampleRoadmapFor(req: RoadmapRequest): RoadmapResponse {
+  const selectedIds = new Set(req.items.map((item) => item.item_id));
+  const matchesCache = req.weeks === cachedRoadmap.weeks
+    && req.hours_per_week === cachedRoadmap.hours_per_week
+    && req.removed_total === cachedRoadmap.removed_total
+    && req.requirements === cachedAnalysis.requirements
+    && req.items.length === cachedRoadmapItems.length
+    && cachedRoadmapItems.every((item) => selectedIds.has(item.item_id))
+    && req.items.every((item) => cachedPlanItems.get(item.item_id) === item);
+
+  return matchesCache ? cachedRoadmap : buildRoadmap(req);
+}
+
+export async function roadmap(req: RoadmapRequest, sample = false): Promise<RoadmapResponse> {
+  if (getApiMode() === "mock") return sampleRoadmapFor(req);
 
   try {
     return await requestWithTimeout<RoadmapResponse>("/api/roadmap", req);
   } catch (error) {
-    return cachedRoadmap;
+    if (sample) return sampleRoadmapFor(req);
+    throw error;
   }
 }

@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 
-import type { AnalyzeRequest, PlanResponse } from "../../schema/api";
+import type { AnalyzeRequest, PlanResponse, RoadmapResponse } from "../../schema/api";
 import type { ValidatedPlanItem, ValidatedRequirement } from "../../schema/types";
-import { analyze, plan } from "./api";
+import { analyze, plan, roadmap } from "./api";
 import { PlanSuggestions, RequirementCard } from "./AnalysisView";
 import { InputForm } from "./InputForm";
 
@@ -19,6 +19,7 @@ export function App() {
   const removedTotal = Object.values(plans).reduce(
     (total, { removed }) => total + removed.untraceable + removed.unknown_resource, 0,
   );
+  const [finalRoadmap, setFinalRoadmap] = useState<RoadmapResponse | null>(null);
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
 
@@ -64,6 +65,27 @@ export function App() {
       : [...previous, item]);
   }
 
+  async function openRoadmap() {
+    if (!request || selected.length === 0) return;
+    setPending(true);
+    setError("");
+    try {
+      const result = await roadmap({
+        requirements,
+        items: selected,
+        weeks: request.weeks,
+        hours_per_week: request.hours_per_week,
+        removed_total: removedTotal,
+      }, request.sample);
+      setFinalRoadmap(result);
+      setStage("roadmap");
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : "로드맵을 불러오지 못했습니다.");
+    } finally {
+      setPending(false);
+    }
+  }
+
   return (
     <div className="app-container" style={{ fontFamily: "sans-serif", padding: "1rem" }}>
       <header>
@@ -103,14 +125,14 @@ export function App() {
             })}
             <div>
               <p>선택한 항목 {selected.length}개 · 검증기가 제거한 항목 {removedTotal}개</p>
-              <button data-testid="btn-roadmap" onClick={() => setStage("roadmap")}>
+              <button data-testid="btn-roadmap" disabled={pending || selected.length === 0} onClick={() => void openRoadmap()}>
                 최종 로드맵 확인
               </button>
             </div>
           </section>
         )}
 
-        {stage === "roadmap" && (
+        {stage === "roadmap" && finalRoadmap && (
           <section data-testid="stage-roadmap">
             <h2>3단계: 최종 학습 로드맵</h2>
             <button onClick={() => setStage("input")}>처음으로</button>

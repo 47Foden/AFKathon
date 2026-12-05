@@ -10,7 +10,7 @@ import sampleInput from "../../data/sample/input.json";
 import sampleAnalysis from "../../data/sample/analyze.json";
 import samplePlans from "../../data/sample/plan.json";
 import sampleRoadmap from "../../data/sample/roadmap.json";
-import type { AnalyzeResponse } from "../../schema/api";
+import type { AnalyzeResponse, PlanResponse } from "../../schema/api";
 import type { AnalyzeRequest, PlanRequest, RoadmapRequest } from "../../schema/api";
 
 describe("api client", () => {
@@ -44,16 +44,29 @@ describe("api client", () => {
       expect(res).toEqual(samplePlans.R2);
     });
 
-    it("roadmap returns sampleRoadmap", async () => {
-      const req: RoadmapRequest = {
-        requirements: (sampleAnalysis as AnalyzeResponse).requirements,
-        items: [],
-        weeks: 10,
-        hours_per_week: 5,
-        removed_total: 0,
-      };
-      const res = await roadmap(req);
-      expect(res).toEqual(sampleRoadmap);
+    it("uses the sample roadmap for the complete sample selection", async () => {
+      const { requirements } = await analyze(sampleInput);
+      const plans = await Promise.all(Object.keys(samplePlans).map((requirement_id) =>
+        plan({ requirement_id, requirements, resume: sampleInput.resume }),
+      ));
+      expect(await roadmap({
+        requirements,
+        items: plans.flatMap((result) => result.plan_items),
+        weeks: sampleInput.weeks,
+        hours_per_week: sampleInput.hours_per_week,
+        removed_total: sampleRoadmap.removed_total,
+      })).toEqual(sampleRoadmap);
+    });
+
+    it("schedules only the selected sample items and uses the session removal count", async () => {
+      const { requirements } = await analyze(sampleInput);
+      const [selected] = (samplePlans.R2 as PlanResponse).plan_items;
+      const result = await roadmap({
+        requirements, items: [selected], weeks: 24, hours_per_week: 10, removed_total: 1,
+      });
+      expect(result.scheduled.map((item) => item.item_id)).toEqual([selected.item_id]);
+      expect(result.over_deadline).toEqual([]);
+      expect(result.removed_total).toBe(1);
     });
   });
 
