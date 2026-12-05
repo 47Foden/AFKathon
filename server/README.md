@@ -25,7 +25,7 @@ curl -X POST localhost:3001/api/roadmap -H "Content-Type: application/json" -d '
 | 이름 | 필수 | 기본값 | 설명 |
 | --- | --- | --- | --- |
 | `LLM_API_KEY` | 실제 분석 시 | 없음 | Gemini API 키. `server/llm.ts`에서만 읽는다. 없으면 `sample: true` 요청만 동작하고, 그 밖의 분석·계획 요청은 `INTERNAL`("AI 키가 설정되지 않아…")로 바로 거절한다. |
-| `LLM_MODEL` | 아니오 | `gemini-2.5-flash` | 사용할 Gemini 모델 이름 |
+| `LLM_MODEL` | 아니오 | `gemini-3.5-flash-lite` | 사용할 Gemini 모델 이름 (15초 제한 안에 응답하는 모델을 쓸 것) |
 | `PORT` | 아니오 | `3001` | 서버 포트 |
 
 키는 코드·로그·커밋에 쓰지 않는다.

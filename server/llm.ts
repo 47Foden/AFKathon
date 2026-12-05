@@ -43,7 +43,8 @@ export interface RetryingLlmOptions {
 }
 
 export const DEFAULT_LLM_TIMEOUT_MS = 15_000;
-export const DEFAULT_LLM_MODEL = "gemini-2.5-flash";
+// gemini-2.5-flash는 신규 사용자에게 막혔고(404), gemini-3.5-flash는 분석 프롬프트에 약 30초가 걸려 15초 제한을 넘는다.
+export const DEFAULT_LLM_MODEL = "gemini-3.5-flash-lite";
 
 function stripJsonFence(raw: string): string {
   const trimmed = raw.trim();
