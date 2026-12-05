@@ -27,6 +27,7 @@ describe("loadRealDeps", () => {
       plan: undefined,
       roadmap: undefined,
     });
+    expect(typeof deps.llm?.generateJson).toBe("function");
     expect(typeof deps.validators?.validateAnalysis).toBe("function");
     expect(typeof deps.validators?.validatePlan).toBe("function");
     expect(deps.roadmap).toBeDefined();

@@ -14,6 +14,7 @@ import type {
   ValidatedAnalysis,
   ValidatedPlan,
 } from "../schema/types";
+import type { LlmClient } from "./llm";
 
 export interface SampleData {
   input?: SampleInput;
@@ -32,7 +33,7 @@ export interface AppValidators {
 }
 
 export interface AppDeps {
-  llm?: unknown;
+  llm?: LlmClient;
   catalog?: CatalogItem[];
   validators?: AppValidators;
   roadmap?: ((input: RoadmapInput) => Roadmap) | { buildRoadmap: (input: RoadmapInput) => Roadmap };

@@ -12,6 +12,7 @@ import { CatalogSchema } from "../schema/zod";
 import { buildRoadmap } from "../roadmap/index";
 import { validateAnalysis, validatePlan } from "../validators/index";
 import { createApp, type AppDeps, type SampleData } from "./app";
+import { createGeminiLlmClient } from "./llm";
 
 function readJsonIfExists<T>(filePath: string): T | undefined {
   if (!fs.existsSync(filePath)) {
@@ -42,6 +43,7 @@ export function loadSampleData(dataDir: string): SampleData {
 
 export function loadRealDeps(dataDir: string): AppDeps {
   return {
+    llm: createGeminiLlmClient(),
     catalog: loadCatalog(dataDir),
     validators: {
       validateAnalysis,
