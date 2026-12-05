@@ -5,6 +5,7 @@ import type { ValidatedPlanItem, ValidatedRequirement } from "../../schema/types
 import { analyze, plan, roadmap } from "./api";
 import { PlanSuggestions, RequirementCard } from "./AnalysisView";
 import { InputForm } from "./InputForm";
+import { RoadmapView } from "./RoadmapView";
 
 export type AppStage = "input" | "analysis" | "roadmap";
 
@@ -135,6 +136,7 @@ export function App() {
         {stage === "roadmap" && finalRoadmap && (
           <section data-testid="stage-roadmap">
             <h2>3단계: 최종 학습 로드맵</h2>
+            <RoadmapView roadmap={finalRoadmap} />
             <button onClick={() => setStage("input")}>처음으로</button>
           </section>
         )}
