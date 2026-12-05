@@ -1,7 +1,7 @@
 # TODO — 에이전트 A (위에서부터 하나씩)
 
 - [x] `server/app.ts`: `createApp(deps)`로 Express 앱 생성, JSON 바디 파서, `GET /api/health` → `{ ok: true }`. supertest로 테스트
-- [ ] `server/index.ts`: 실제 의존성(LLM, `data/catalog.json`, validators, roadmap, `data/sample/*`)을 넣어 포트 3001로 실행
+- [x] `server/index.ts`: 실제 의존성(LLM, `data/catalog.json`, validators, roadmap, `data/sample/*`)을 넣어 포트 3001로 실행
 - [ ] `server/llm.ts`: `LlmClient` 인터페이스(`generateJson(prompt, schema)`)와 `@google/genai` 구현. 15초 타임아웃, 스키마 실패·타임아웃 시 1회 재시도, 최종 실패 시 `LlmError(code)`. 재시도·타임아웃·스키마 실패를 가짜 클라이언트로 테스트
 - [ ] `server/prompts/analyze.ts`: JD에서 요건을 뽑아 `필수`/`우대`로 나누고, 이력과 대조해 판정하는 프롬프트. JSON만 출력, `evidence_quote`는 이력 문장을 **그대로 복사**(요약 금지), 근거가 없으면 `null`, JD 밖 회사 정보 금지. 프롬프트 생성 함수 단위 테스트
 - [ ] `POST /api/analyze`: 요청 검증(JD 1~3개, 빈 이력 거절 → `BAD_REQUEST`) → `sample`이면 캐시 → 아니면 LLM → `AnalysisOutputSchema` → `validateAnalysis` → `AnalyzeResponse`
