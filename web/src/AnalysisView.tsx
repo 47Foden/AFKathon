@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { PlanResponse } from "../../schema/api";
-import type { CatalogItem, ValidatedRequirement } from "../../schema/types";
+import type { CatalogItem, ValidatedPlanItem, ValidatedRequirement } from "../../schema/types";
 
 export function RequirementCard({ requirement, children }: {
   requirement: ValidatedRequirement;
@@ -30,9 +30,12 @@ export function RequirementCard({ requirement, children }: {
   );
 }
 
-export function PlanSuggestions({ plan, requirementText }: {
+export function PlanSuggestions({ plan, requirementText, selectedIds, onAdd, pending }: {
   plan: PlanResponse;
   requirementText: string;
+  selectedIds: ReadonlySet<string>;
+  onAdd: (item: ValidatedPlanItem) => void;
+  pending: boolean;
 }) {
   return (
     <section>
@@ -47,6 +50,10 @@ export function PlanSuggestions({ plan, requirementText }: {
               <p>완료 증빙: {item.proof_of_skill}</p>
               <p>예상 시간: {item.est_hours}시간</p>
               <p>{item.why}</p>
+              <button type="button" data-testid={`btn-add-${item.item_id}`}
+                disabled={pending || selectedIds.has(item.item_id)} onClick={() => onAdd(item)}>
+                {selectedIds.has(item.item_id) ? "추가됨" : "이 항목 로드맵에 추가"}
+              </button>
             </li>
           ))}
         </ul>

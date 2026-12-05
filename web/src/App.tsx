@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
 import type { AnalyzeRequest, PlanResponse } from "../../schema/api";
-import type { ValidatedRequirement } from "../../schema/types";
+import type { ValidatedPlanItem, ValidatedRequirement } from "../../schema/types";
 import { analyze, plan } from "./api";
 import { PlanSuggestions, RequirementCard } from "./AnalysisView";
 import { InputForm } from "./InputForm";
@@ -14,6 +14,11 @@ export function App() {
   const [request, setRequest] = useState<AnalyzeRequest | null>(null);
   const [requirements, setRequirements] = useState<ValidatedRequirement[]>([]);
   const [plans, setPlans] = useState<Record<string, PlanResponse>>({});
+  const [selected, setSelected] = useState<ValidatedPlanItem[]>([]);
+  const selectedIds = new Set(selected.map((item) => item.item_id));
+  const removedTotal = Object.values(plans).reduce(
+    (total, { removed }) => total + removed.untraceable + removed.unknown_resource, 0,
+  );
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
 
@@ -24,6 +29,7 @@ export function App() {
       const result = await analyze(input);
       setRequest(input);
       setPlans({});
+      setSelected([]);
       setRequirements(result.requirements);
       setStage("analysis");
     } catch (failure) {
@@ -50,6 +56,12 @@ export function App() {
     } finally {
       setPending(false);
     }
+  }
+
+  function selectItem(item: ValidatedPlanItem) {
+    setSelected((previous) => previous.some(({ item_id }) => item_id === item.item_id)
+      ? previous
+      : [...previous, item]);
   }
 
   return (
@@ -82,11 +94,15 @@ export function App() {
                       학습 계획 받기
                     </button>
                   )}
-                  {suggestion && <PlanSuggestions plan={suggestion} requirementText={requirement.text} />}
+                  {suggestion && (
+                    <PlanSuggestions plan={suggestion} requirementText={requirement.text}
+                      selectedIds={selectedIds} onAdd={selectItem} pending={pending} />
+                  )}
                 </RequirementCard>
               );
             })}
             <div>
+              <p>선택한 항목 {selected.length}개 · 검증기가 제거한 항목 {removedTotal}개</p>
               <button data-testid="btn-roadmap" onClick={() => setStage("roadmap")}>
                 최종 로드맵 확인
               </button>
