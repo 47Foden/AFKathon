@@ -2,8 +2,33 @@
 import type { ChecklistEntry, Roadmap, RoadmapInput, RoadmapItem } from "../schema/types";
 import { compareRoadmapOrder, computePriorityScore } from "./score";
 
+function assertValidRoadmapInput(input: RoadmapInput): void {
+  if (!Number.isFinite(input.weeks) || input.weeks <= 0) {
+    throw new Error(`유효하지 않은 남은 기간(weeks=${input.weeks}): 0보다 커야 합니다.`);
+  }
+  if (!Number.isFinite(input.hours_per_week) || input.hours_per_week <= 0) {
+    throw new Error(
+      `유효하지 않은 주당 학습 시간(hours_per_week=${input.hours_per_week}): 0보다 커야 합니다.`,
+    );
+  }
+  if (!Number.isFinite(input.removed_total) || input.removed_total < 0) {
+    throw new Error(
+      `유효하지 않은 제거 건수(removed_total=${input.removed_total}): 0 이상이어야 합니다.`,
+    );
+  }
+  for (const item of input.items) {
+    if (!Number.isFinite(item.est_hours) || item.est_hours < 0) {
+      throw new Error(
+        `유효하지 않은 항목 학습 시간(item_id=${item.item_id}, est_hours=${item.est_hours}): 음수일 수 없습니다.`,
+      );
+    }
+  }
+}
+
 /** 규칙 기반 주차 배치: 결정론적 우선순위 정렬 후 연속 시간축에 배치한다. */
 export function buildRoadmap(input: RoadmapInput): Roadmap {
+  assertValidRoadmapInput(input);
+
   const reqById = new Map(input.requirements.map((r) => [r.requirement_id, r]));
 
   const scoredItems: RoadmapItem[] = input.items.map((item) => {

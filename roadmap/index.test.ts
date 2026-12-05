@@ -188,4 +188,84 @@ describe("buildRoadmap", () => {
       requirement_text: "",
     });
   });
+
+  describe("입력 방어", () => {
+    it("weeks가 0 이하이거나 유한한 숫자가 아니면 명확한 Error를 던진다", () => {
+      expect(() =>
+        buildRoadmap({
+          requirements: [],
+          items: [],
+          weeks: 0,
+          hours_per_week: 10,
+          removed_total: 0,
+        }),
+      ).toThrowError(/weeks/);
+
+      expect(() =>
+        buildRoadmap({
+          requirements: [],
+          items: [],
+          weeks: -2,
+          hours_per_week: 10,
+          removed_total: 0,
+        }),
+      ).toThrowError(/weeks/);
+    });
+
+    it("hours_per_week가 0 이하이면 명확한 Error를 던진다", () => {
+      expect(() =>
+        buildRoadmap({
+          requirements: [],
+          items: [],
+          weeks: 4,
+          hours_per_week: 0,
+          removed_total: 0,
+        }),
+      ).toThrowError(/hours_per_week/);
+
+      expect(() =>
+        buildRoadmap({
+          requirements: [],
+          items: [],
+          weeks: 4,
+          hours_per_week: -5,
+          removed_total: 0,
+        }),
+      ).toThrowError(/hours_per_week/);
+    });
+
+    it("항목의 est_hours가 음수이거나 NaN이면 명확한 Error를 던진다", () => {
+      expect(() =>
+        buildRoadmap({
+          requirements: [makeReq("R1", "필수", "누락")],
+          items: [makeItem("R1-1", "R1", -3)],
+          weeks: 4,
+          hours_per_week: 10,
+          removed_total: 0,
+        }),
+      ).toThrowError(/est_hours/);
+
+      expect(() =>
+        buildRoadmap({
+          requirements: [makeReq("R1", "필수", "누락")],
+          items: [makeItem("R1-1", "R1", Number.NaN)],
+          weeks: 4,
+          hours_per_week: 10,
+          removed_total: 0,
+        }),
+      ).toThrowError(/est_hours/);
+    });
+
+    it("removed_total이 음수이면 명확한 Error를 던진다", () => {
+      expect(() =>
+        buildRoadmap({
+          requirements: [],
+          items: [],
+          weeks: 4,
+          hours_per_week: 10,
+          removed_total: -1,
+        }),
+      ).toThrowError(/removed_total/);
+    });
+  });
 });
