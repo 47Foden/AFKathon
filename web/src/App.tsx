@@ -2,7 +2,7 @@ import React, { useState } from "react";
 
 import type { AnalyzeRequest, PlanResponse, RoadmapResponse } from "../../schema/api";
 import type { ValidatedPlanItem, ValidatedRequirement } from "../../schema/types";
-import { analyze, ApiClientError, plan, roadmap } from "./api";
+import { analyze, ApiClientError, getApiMode, plan, roadmap } from "./api";
 import { PlanSuggestions, RequirementCard } from "./AnalysisView";
 import { InputForm } from "./InputForm";
 import { RoadmapView } from "./RoadmapView";
@@ -111,7 +111,11 @@ export function App() {
         {stage === "input" && (
           <section data-testid="stage-input">
             <h2>1단계: 공고 및 이력 입력</h2>
-            <InputForm onAnalyze={startAnalysis} pending={!!pending} />
+            <InputForm
+              onAnalyze={startAnalysis}
+              pending={!!pending}
+              prefillSample={getApiMode() === "mock"}
+            />
           </section>
         )}
 

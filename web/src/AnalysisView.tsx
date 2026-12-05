@@ -38,25 +38,43 @@ export function PlanSuggestions({ plan, requirementText, selectedIds, onAdd, pen
   pending: boolean;
 }) {
   return (
-    <section>
-      <h4>학습 계획 제안</h4>
-      <p>검증기가 제거한 항목 {plan.removed.untraceable + plan.removed.unknown_resource}개</p>
+    <section className="plan-suggestions">
+      <div className="plan-heading">
+        <h4>학습 계획 제안</h4>
+        <p>검증기가 제거한 항목 {plan.removed.untraceable + plan.removed.unknown_resource}개</p>
+      </div>
       {plan.plan_items.length === 0 ? <p>추천할 수 있는 자료가 없습니다.</p> : (
-        <ul className="suggestions">
-          {plan.plan_items.map((item) => (
-            <li key={item.item_id}>
-              <ResourceLink resource={item.resource} /> <span>{item.resource.type}</span>
-              <p>근거 요건: {requirementText}</p>
-              <p>완료 증빙: {item.proof_of_skill}</p>
-              <p>예상 시간: {item.est_hours}시간</p>
-              <p>{item.why}</p>
-              <button type="button" data-testid={`btn-add-${item.item_id}`}
-                disabled={pending || selectedIds.has(item.item_id)} onClick={() => onAdd(item)}>
-                {selectedIds.has(item.item_id) ? "추가됨" : "이 항목 로드맵에 추가"}
-              </button>
-            </li>
-          ))}
-        </ul>
+        <>
+          <p className="plan-requirement"><strong>근거 요건</strong> {requirementText}</p>
+          <ul className="plan-grid" role="list">
+            {plan.plan_items.map((item) => {
+              const added = selectedIds.has(item.item_id);
+              return (
+                <li className="plan-card" key={item.item_id}>
+                  <div className="plan-card-meta">
+                    <span>{item.resource.type}</span>
+                    <span>예상 {item.est_hours}시간</span>
+                  </div>
+                  <h5><ResourceLink resource={item.resource} /></h5>
+                  <dl>
+                    <div>
+                      <dt>추천 이유</dt>
+                      <dd>{item.why}</dd>
+                    </div>
+                    <div className="plan-proof">
+                      <dt>완료 증빙</dt>
+                      <dd>{item.proof_of_skill}</dd>
+                    </div>
+                  </dl>
+                  <button type="button" data-testid={`btn-add-${item.item_id}`}
+                    disabled={pending || added} onClick={() => onAdd(item)}>
+                    {added ? "추가됨" : "이 항목 로드맵에 추가"}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </>
       )}
     </section>
   );
